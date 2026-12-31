@@ -3,7 +3,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 
 /* 3D scene: one set of points that rearranges to match the topic.
-   Each shape returns [x, y, z, colour], where colour runs from 0 (blue) to 1 (coral). */
+   Each shape returns [x, y, z, colour], where colour runs from 0 (pale blue) to 1 (pink). */
 const COUNT = 2704;
 const SIDE = 52;
 const random = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -54,10 +54,9 @@ const shapes = {
 
 const canvas = get('scene');
 const pen = canvas.getContext('2d');
-const palette = Array.from({ length: 24 }, (_, i) => {
-  const t = i / 23;
-  return `rgb(${[[120, 160, 255], [255, 157, 122]].reduce((a, b) => a.map((n, k) => Math.round(n + (b[k] - n) * t)))})`;
-});
+const css = getComputedStyle(document.documentElement);
+const [low, high] = ['--low', '--high'].map((name) => css.getPropertyValue(name).trim().match(/[0-9a-f]{2}/gi).map((h) => parseInt(h, 16)));
+const palette = Array.from({ length: 24 }, (_, i) => `rgb(${low.map((n, k) => Math.round(n + (high[k] - n) * (i / 23)))})`);
 const build = (name) => Array.from({ length: COUNT }, (_, i) => shapes[name](i));
 let target = build('marketing');
 const points = target.map(([x, , z]) => [x * 1.6, -1, z * 1.6, 0]);
@@ -185,10 +184,9 @@ get('ask').addEventListener('submit', (e) => {
 /* Budget example: sample shares for each channel. */
 const mixes = { now: [48, 22, 18, 12], best: [30, 34, 14, 22] };
 const names = ['Search', 'Social', 'Display', 'Video'];
-const colours = ['#8fb4ff', '#ff9d7a', '#c9b6ff', '#ffd98a'];
 const rows = names.map((name, i) => {
   const row = document.createElement('p');
-  row.style.setProperty('--c', colours[i]);
+  row.style.setProperty('--c', `var(--bar${i + 1})`);
   row.append(Object.assign(document.createElement('span'), { textContent: name }), document.createElement('i'), document.createElement('b'));
   get('bars').append(row);
   return row;
