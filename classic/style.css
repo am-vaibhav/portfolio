@@ -156,3 +156,6 @@ h1, h2, .about { text-wrap: balance; }
   html { scroll-behavior: auto; }
   *, *::before { animation: none !important; transition: none !important; }
 }
+
+.nav nav a { white-space: nowrap; }
+@media (max-width: 420px) { .nav nav { gap: 13px; font-size: .94rem; } }

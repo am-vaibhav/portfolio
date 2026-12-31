@@ -435,10 +435,11 @@ function show(i) {
   document.querySelectorAll('#map button').forEach((b, n) => b.setAttribute('aria-current', n === i ? 'step' : 'false'));
   history.replaceState(null, '', i ? `#${s.id}` : location.pathname + location.search);
 }
-function arrive() { phase = 'stop'; began = clock; show(at); }
+function arrive() { phase = 'stop'; began = clock; cue = 0; beeped = 0; show(at); talk(); }
 function travel(i) {
   i = (i + COUNT) % COUNT;
   if (i === at && phase === 'stop') return;
+  hush();
   at = i; from = u;
   let d = restAt(i) - (u % 1);
   d -= Math.round(d);
@@ -469,7 +470,7 @@ function pose(t, dt) {
   let turn = goal - facing; turn = Math.atan2(sin(turn), cos(turn));
   facing += turn * (1 - Math.exp(-dt * 7)); robot.rotation.y = facing;
   if (walking) walk += dt * 11;
-  const amp = walking ? 1 : 0, talk = !walking && typed >= 0 && typed < stops[at].say.length;
+  const amp = walking ? 1 : 0, chat = !walking && (voiced ? speaking && clock - spokeAt > .1 : typed >= 0 && typed < stops[at].say.length);
   bot.legs.forEach((l, i) => { l.rotation.x += (sin(walk + i * PI) * .8 * amp - l.rotation.x) * .35; });
   body.position.y = walking ? abs(sin(walk)) * .16 : sin(t * 2.2) * .05;
   body.rotation.z = walking ? sin(walk) * .05 : 0; body.rotation.x = walking ? .1 : 0;
@@ -486,9 +487,9 @@ function pose(t, dt) {
   [[bot.arms[0], L, Lz], [bot.arms[1], R, Rz]].forEach(([a, x, z]) => { a.rotation.x += (x - a.rotation.x) * k; a.rotation.z += (z - a.rotation.z) * k; });
   bot.box.visible = !walking && at === 1;
   const blink = t % 3.1 < .12 ? .1 : 1; bot.eyes.forEach((e) => { e.scale.y = blink; });
-  bot.mouth.scale.set(talk ? .7 + abs(sin(t * 7)) * .4 : 1, talk ? .6 + abs(sin(t * 13)) * 2 : 1, 1);
-  bot.mouth.visible = talk; bot.smile.visible = !talk;
-  bot.head.rotation.z = talk ? sin(t * 2.6) * .06 : 0; bot.head.rotation.y = walking ? sin(t * 1.4) * .25 : 0;
+  bot.mouth.scale.set(chat ? .7 + abs(sin(t * 7)) * .4 : 1, chat ? .6 + abs(sin(t * 13)) * 2 : 1, 1);
+  bot.mouth.visible = chat; bot.smile.visible = !chat;
+  bot.head.rotation.z = chat ? sin(t * 2.6) * .06 : 0; bot.head.rotation.y = walking ? sin(t * 1.4) * .25 : 0;
   bot.wire.rotation.z = sin(t * (walking ? 11 : 3)) * (walking ? .25 : .08);
   chest.scale.setScalar(1 + sin(t * 4) * .1);
 }
@@ -496,7 +497,7 @@ function pose(t, dt) {
 const point = new THREE.Vector3();
 function bubble() {
   if (phase !== 'stop') return;
-  const say = stops[at].say, n = still ? say.length : min(say.length, floor(max(0, clock - began - .5) * 34));
+  const say = stops[at].say, n = still ? say.length : min(say.length, floor(max(0, clock - began - .5) * (voiced ? 17 : 34)));
   if (n !== typed) { typed = n; get('said').textContent = say.slice(0, n); get('rest').textContent = say.slice(n); }
   if (portrait()) { get('bubble').style.transform = ''; return; }
   point.copy(robot.position).setY(6.7).project(camera);
@@ -521,7 +522,7 @@ function step(dt) {
     if (k === 1) { u = ((to % 1) + 1) % 1; if (u > .98) u -= 1; arrive(); }
   } else {
     get('wait').style.transform = `scaleX(${playing ? clamp(s / stay(at)) : 0})`;
-    if (playing && s > stay(at) && !dragging && clock - touched > 4) travel(at + 1);
+    if (playing && s > stay(at) && !(speaking && s < 28) && clock - quietAt > 1.2 && !dragging && clock - touched > 4) travel(at + 1);
   }
   const wantDawn = at === COUNT - 1 ? 1 : (at / COUNT) ** 1.6 * .72;
   dawn.value += (wantDawn - dawn.value) * (snap ? 1 : 1 - Math.exp(-dt * .9));
@@ -539,6 +540,7 @@ function step(dt) {
   key.target.position.copy(robot.position).addScaledVector(lightWay, 5);
   key.position.copy(key.target.position).addScaledVector(lightWay, -30).addScaledVector(along(u), -18).setY(36);
   pose(clock, dt);
+  listen(s);
   // Only the buildings near the robot are drawn and animated
   sites.forEach((site, i) => { const near = abs(((site.u - u + 1.5) % 1) - .5) < .27; site.g.visible = near || i === at; });
   sites.forEach((site, i) => { if (i === at || abs(((site.u - u + 1.5) % 1) - .5) < .16) site.run(i === at && phase === 'stop' ? s : 99, clock); });
@@ -565,6 +567,78 @@ function frame(now) {
   if (slow > 50) { slow = 0; if (renderer.getPixelRatio() > 1) renderer.setPixelRatio(1); else if (key.castShadow) key.castShadow = false; }
 }
 
+/* Sound: off until the visitor turns it on, because browsers block sound before a click.
+   Dot speaks with the browser's own voice. Without one, it chatters in beeps. */
+let audio = null, out = null, loud = false, speaking = false, voiced = false, spokeAt = 0, lastStep = 0, cue = 0, beeped = 0;
+const synth = window.speechSynthesis;
+function tone(from, to, long, { type = 'sine', vol = .12, wait = 0 } = {}) {
+  if (!loud || !audio) return;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + wait;
+  o.type = type;
+  o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + long);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + long);
+  o.connect(g).connect(out); o.start(t); o.stop(t + long + .03);
+}
+const sounds = {
+  step: () => tone(150, 62, .09, { type: 'triangle', vol: .16 }),
+  hello: () => { tone(520, 780, .11, { type: 'triangle' }); tone(780, 1180, .15, { type: 'triangle', wait: .12 }); },
+  pop: () => tone(330, 900, .1, { vol: .1 }),
+  hop: () => tone(260, 620, .16, { type: 'triangle', vol: .08 }),
+  stamp: () => { tone(120, 38, .28, { vol: .4 }); tone(900, 200, .05, { type: 'square', vol: .03 }); },
+  rise: () => tone(170, 520, 1.6, { type: 'triangle', vol: .06 }),
+  done: () => [523, 659, 784].forEach((f, i) => tone(f, f, .22, { type: 'triangle', vol: .09, wait: i * .1 })),
+};
+// What to play at each stop: seconds after arriving, then the sound
+const cues = {
+  procurement: [[1.2, 'pop'], [2.3, 'pop'], [3.4, 'pop'], [6.9, 'done']], mix: [[3.2, 'rise'], [5.4, 'done']], chatbot: [[1, 'pop'], [3.8, 'pop']],
+  leads: [[1.2, 'hop'], [1.8, 'hop'], [2.3, 'hop'], [2.9, 'hop'], [3.4, 'hop'], [4, 'hop'], [5.3, 'done']], 'google-ads': [[3.2, 'pop'], [3.6, 'pop'], [4, 'pop']],
+  enrichment: [[1.8, 'pop'], [3.1, 'pop'], [5.6, 'pop'], [6.6, 'done']], 'json-ld': [[2, 'stamp'], [3.8, 'stamp'], [5.7, 'done']],
+  skills: [[1.2, 'rise'], [3.6, 'done']], contact: [[.6, 'done']],
+};
+function pickVoice() {
+  const all = synth ? synth.getVoices().filter((v) => /^en/i.test(v.lang)) : [];
+  return ['Google US English', 'Samantha', 'Aria', 'Jenny', 'Zira', 'Google UK English Female'].map((n) => all.find((v) => v.name.includes(n))).find(Boolean) || all.find((v) => /US/.test(v.lang)) || all[0];
+}
+synth?.getVoices();   // some browsers load their voices only after the first request
+function hush() { speaking = false; voiced = false; synth?.cancel(); }
+function talk() {
+  hush();
+  if (!loud || phase !== 'stop') return;
+  sounds.hello();
+  const voice = pickVoice();
+  if (!voice) return;
+  const words = stops[at].say.replace(/XGBoost/g, 'X G Boost').replace(/LangGraph/g, 'Lang Graph').replace(/([MB])\.Tech/g, '$1 Tech').replace(/IIT/g, 'I I T');
+  const line = new SpeechSynthesisUtterance(words);
+  Object.assign(line, { voice, lang: voice.lang, pitch: 1.5, rate: 1.05, volume: 1 });
+  const mine = current = line;
+  line.onstart = () => { if (mine === current) spokeAt = clock; };
+  line.onend = () => { if (mine === current) { speaking = false; quietAt = clock; } };
+  line.onerror = (e) => { if (mine === current) { speaking = false; if (!/interrupted|canceled/.test(e.error)) voiced = false; } };
+  speaking = voiced = true; spokeAt = clock;
+  setTimeout(() => { if (mine === current && loud) synth.speak(line); }, 330);
+}
+let current = null, quietAt = -9;
+function listen(s) {
+  if (!loud) return;
+  if (phase === 'walk') { const n = floor(walk / PI); if (n !== lastStep) { lastStep = n; sounds.step(); } return; }
+  const list = cues[stops[at].id] || [];
+  while (cue < list.length && s >= list[cue][0]) { if (s - list[cue][0] < .5) sounds[list[cue][1]](); cue++; }
+  if (!voiced && typed > beeped + 2 && typed < stops[at].say.length) { beeped = typed; const c = stops[at].say.charCodeAt(typed); if (c > 64) { const f = 380 + (c * 37) % 420; tone(f, f * 1.15, .06, { type: 'square', vol: .035 }); } }
+}
+function setLoud(on) {
+  loud = on;
+  if (on) {
+    if (!audio) { audio = new (window.AudioContext || window.webkitAudioContext)(); out = audio.createGain(); out.gain.value = .8; out.connect(audio.destination); }
+    audio.resume();
+    if (phase === 'stop') arrive();   // start this stop again, so nothing is missed
+  } else hush();
+  get('sound').textContent = on ? 'Turn sound off' : 'Turn sound on';
+  get('sound').setAttribute('aria-pressed', on);
+}
+get('sound').addEventListener('click', () => setLoud(!loud));
+addEventListener('pagehide', hush);
+document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); else if (loud) talk(); });
+
 /* Controls */
 stops.forEach((s, i) => {
   const b = Object.assign(document.createElement('button'), { type: 'button', title: s.name });
@@ -574,7 +648,7 @@ stops.forEach((s, i) => {
 });
 function setPlaying(on) { playing = on; if (on) { began = min(began, clock); touched = -99; } get('play').textContent = on ? 'Pause' : 'Play'; }
 get('play').addEventListener('click', () => setPlaying(!playing));
-get('read').addEventListener('click', () => { const on = root.classList.toggle('tour'); get('read').textContent = on ? 'Read as text' : 'Back to the city'; scrollTo(0, 0); if (on) size(); });
+get('read').addEventListener('click', () => { get('read').href = `classic/${at ? `#${stops[at].id}` : ''}`; });
 addEventListener('keydown', (e) => {
   if (!root.classList.contains('tour') || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'ArrowRight') travel(at + 1);

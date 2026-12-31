@@ -27,6 +27,7 @@ button { font: inherit; cursor: pointer; }
 .bar > * { pointer-events: auto; }
 .bar > button { padding: .55rem 1.15rem; border: 0; border-radius: 99px; background: #14183fdd; color: #fff; }
 .bar > button:hover { background: var(--ink); }
+#sound { background: #fff !important; color: var(--ink) !important; font-weight: 600; }
 #play { position: relative; overflow: hidden; min-width: 5.4em; background: var(--coral) !important; color: var(--ink) !important; font-weight: 600; }
 #wait { position: fixed; left: 0; right: 0; bottom: 0; height: 5px; background: var(--coral); transform-origin: left; transform: scaleX(0); }
 #map { display: flex; margin-right: auto; padding: 4px 8px; border-radius: 99px; background: #14183fcc; }
@@ -37,18 +38,21 @@ button { font: inherit; cursor: pointer; }
 #map button:first-child span { translate: -13px 0; }
 #map button:is(:hover, :focus-visible) span { opacity: 1; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.tour #read { position: fixed; z-index: 2; right: clamp(14px, 2vw, 32px); bottom: clamp(12px, 2vw, 28px); padding: .55rem 1.15rem; border: 0; border-radius: 99px; background: #14183fdd; color: #fff; }
+.tour #read { text-decoration: none; position: fixed; z-index: 2; right: clamp(14px, 2vw, 32px); bottom: clamp(12px, 2vw, 28px); padding: .55rem 1.15rem; border: 0; border-radius: 99px; background: #14183fdd; color: #fff; }
 .tour .bar { right: calc(clamp(14px, 2vw, 32px) + 8.6rem); }
 html:not(.tour) #read { position: fixed; right: 20px; bottom: 20px; padding: .7rem 1.3rem; border: 0; border-radius: 99px; background: var(--ink); color: #fff; }
 html:not(.js) #read { display: none; }
 @media (max-aspect-ratio: 95/100) {
   .head { max-width: none; right: 20px; font-size: clamp(1.9rem, 8.6vw, 4rem); }
-  #bubble { top: auto; left: 16px; right: 16px; bottom: 84px; width: auto; font-size: 1.05rem; }
+  #bubble { top: auto; left: 16px; right: 16px; bottom: 112px; width: auto; font-size: 1.05rem; }
   #bubble::after { bottom: auto; top: -15px; left: 34%; border-width: 0 14px 16px; border-bottom-color: #fff; }
 }
 @media (max-width: 720px) {
   .bar { gap: 6px; } #map { padding: 2px 4px; } #map button { width: calc((100vw - 236px) / 11); min-width: 11px; } #map button::before { left: 50%; margin-left: -3px; width: 6px; height: 6px; top: 14px; }
-  .bar > button { padding: .5rem .8rem; font-size: .92rem; }
+  .bar > button, .tour #read { padding: .5rem .8rem; font-size: .92rem; }
+  .tour .bar { right: calc(clamp(14px, 2vw, 32px) + 7.2rem); }
+  .tour #map { position: fixed; left: 14px; right: 14px; bottom: 60px; justify-content: space-between; }
+  #map button { flex: 1; }
 }
 
 #tour::before { content: ''; position: fixed; z-index: 0; left: 0; top: 0; width: 70vw; height: 60vh; pointer-events: none; background: radial-gradient(closest-side at 0 0, #140f4acc, #140f4a00) 0 0 / 200% 200%; background: radial-gradient(ellipse at 0 0, #140f4acc, #140f4a00 70%); }
