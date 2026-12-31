@@ -1,0 +1,139 @@
+/* Vaibhav Kumar — resume stylesheet
+   Modern single-column, ATS-friendly, print-optimized.
+   Used by Resume_AI.html and Resume_DS.html. */
+
+@page {
+  size: A4;
+  margin: 11mm 12mm 11mm 12mm;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.28;
+  color: #1f2937;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+}
+
+/* ---------- Header ---------- */
+.header {
+  border-bottom: 2pt solid #0f4c81;
+  padding-bottom: 5pt;
+  margin-bottom: 6pt;
+}
+.header h1 {
+  font-size: 19pt;
+  color: #0f4c81;
+  margin: 0 0 1pt 0;
+  letter-spacing: 0.2pt;
+  font-weight: 700;
+}
+.header .role {
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: #0f4c81;
+  margin: 0 0 1pt 0;
+}
+.header .tagline {
+  font-size: 8.8pt;
+  color: #4b5563;
+  margin: 0 0 4pt 0;
+  font-style: italic;
+}
+.header .contact {
+  font-size: 9.5pt;
+  color: #374151;
+}
+.header .contact a { color: #0f4c81; text-decoration: none; }
+.header .contact a:hover { text-decoration: underline; }
+.header .contact .sep { color: #9ca3af; padding: 0 4pt; }
+
+/* ---------- Section headings ---------- */
+h2 {
+  font-size: 11pt;
+  color: #0f4c81;
+  text-transform: uppercase;
+  letter-spacing: 0.5pt;
+  border-bottom: 0.8pt solid #d1d5db;
+  padding-bottom: 1.5pt;
+  margin: 7pt 0 3pt 0;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 9.5pt;
+  color: #111827;
+  margin: 5pt 0 2pt 0;
+  font-weight: 700;
+}
+
+/* ---------- Body content ---------- */
+p { margin: 0 0 3pt 0; }
+
+ul { margin: 2pt 0 3pt 0; padding-left: 12pt; }
+li { margin-bottom: 1.8pt; }
+
+strong { color: #111827; font-weight: 600; }
+em { color: #4b5563; }
+
+.pill-list {
+  line-height: 1.45;
+  color: #374151;
+  font-size: 10pt;
+}
+
+/* Work experience */
+.company {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 2pt;
+}
+.company .name { font-weight: 700; font-size: 11pt; color: #111827; }
+.company .dates { font-size: 8.5pt; color: #6b7280; font-style: italic; }
+
+.role-title {
+  font-size: 10.5pt;
+  color: #0f4c81;
+  font-weight: 600;
+  margin: 0 0 2pt 0;
+}
+
+.subgroup {
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: #0f4c81;
+  text-transform: uppercase;
+  letter-spacing: 0.4pt;
+  margin: 4pt 0 1.5pt 0;
+}
+
+/* Education */
+.edu { margin-bottom: 2pt; }
+.edu .school { font-weight: 700; color: #111827; }
+.edu .degree { font-style: italic; color: #4b5563; }
+.edu .thesis { font-size: 8.5pt; color: #4b5563; font-style: italic; margin-top: 1pt; }
+
+/* Skills block */
+.skills-block li { margin-bottom: 3pt; }
+.skills-block strong { color: #0f4c81; }
+
+/* Two-column layout for skills to save space */
+.two-col {
+  columns: 2;
+  column-gap: 14pt;
+  break-inside: avoid;
+}
+
+/* Print rules */
+@media print {
+  h2, h3, .subgroup, .company { break-after: avoid; }
+  li { break-inside: avoid; }
+  ul { break-inside: auto; }
+}

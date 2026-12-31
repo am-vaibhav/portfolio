@@ -4,10 +4,5 @@ old/
 node_modules/
 *.log
 
-# Private resume files
-/Vaibhav_Kumar_Resume.pdf
-/Resume_DS.pdf
-/Resume_DS.html
-/resume.css
-/build.sh
+# Original resume backup
 /Resume_DS.backup-2026-12-31.pdf

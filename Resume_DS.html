@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vaibhav Kumar — Data Scientist | AI / ML Engineer</title>
+<link rel="stylesheet" href="resume.css">
+</head>
+<body>
+
+<header class="header">
+  <h1>Vaibhav Kumar</h1>
+  <p class="role">Lead Data and AI Scientist &nbsp;|&nbsp; AI / ML Engineer</p>
+  <p class="tagline">Predictive Modeling · Media Mix Modeling &amp; Attribution · Applied GenAI, Agentic AI &amp; RAG · MLOps</p>
+  <p class="contact">
+    <a href="mailto:vaibhav.vaibhav.rai009@gmail.com">vaibhav.vaibhav.rai009@gmail.com</a>
+    <span class="sep">·</span> +91 8840916662
+    <span class="sep">·</span> <a href="https://www.linkedin.com/in/amvaibhavkumar/">LinkedIn</a>
+  </p>
+</header>
+
+<section>
+<h2>Profile Summary</h2>
+<ul>
+  <li><strong>Lead Data and AI Scientist</strong> with 4+ years building production machine learning and GenAI products for marketing and sales teams.</li>
+  <li>Delivered lead scoring and media mix models that drove a <strong>20% uplift in sales conversions</strong> and a <strong>20% cut in marketing spend</strong>, and built AI agents for sales quoting and website chat.</li>
+  <li>Hands-on across predictive modeling, forecasting, marketing attribution, LangGraph agents, RAG and MCP, deployed with FastAPI, Docker and AWS.</li>
+</ul>
+</section>
+
+<section class="skills-block">
+<h2>Technical Skills</h2>
+<ul>
+  <li><strong>Languages &amp; Query:</strong> Python, SQL</li>
+  <li><strong>Machine Learning:</strong> scikit-learn, XGBoost, LightGBM, PyCaret, PyTorch, Optuna, SHAP, SMOTE, probability calibration</li>
+  <li><strong>Marketing Science &amp; Forecasting:</strong> Media Mix Modeling, multi-touch attribution (Markov, Shapley), budget optimization, Prophet</li>
+  <li><strong>GenAI &amp; Agents:</strong> LangGraph, LangChain, OpenAI API, RAG, MCP, text-to-SQL, tool calling, human-in-the-loop</li>
+  <li><strong>LLM Evaluation &amp; Safety:</strong> DeepEval, LangSmith, LLM-as-judge, regression testing, prompt-injection defense, PII protection</li>
+  <li><strong>Databases &amp; Vector Search:</strong> PostgreSQL, MySQL, MongoDB, Redis, FAISS, ChromaDB, pgvector</li>
+  <li><strong>MLOps:</strong> MLflow, DVC, Airflow, Prometheus, Grafana, GitLab CI/CD, GitHub Actions</li>
+  <li><strong>Backend:</strong> FastAPI, WebSocket, SSE streaming, Pandas, Pydantic</li>
+  <li><strong>Cloud &amp; Deployment:</strong> AWS (S3, ECR, EKS), Docker, Kubernetes</li>
+</ul>
+</section>
+
+<section>
+<h2>Work Experience</h2>
+
+<div class="company">
+  <span class="name">Growth Natives Ltd., Mohali</span>
+  <span class="dates">May 2022 – Present</span>
+</div>
+<p class="role-title">Data Scientist</p>
+
+<p class="subgroup">Predictive Modeling</p>
+<ul>
+  <li><strong>Increased sales conversions by 20%</strong> by building a multi-tenant lead-scoring platform that grades contacts, deals and accounts from HubSpot, Salesforce and Marketo, using tree-based models with probability calibration.</li>
+  <li><strong>Recovered 6,007 excluded accounts and ~$15.4M in CLV attribution</strong> by building an ideal-customer-profile scoring service and tracing the pipeline defects that had dropped paying accounts.</li>
+  <li>Applied stakeholder-facing model explainability across tabular models (tree-based and gradient-based feature-attribution methods) to communicate driver features to business teams and detect training-serving leakage.</li>
+  <li>Automated <strong>scheduled retraining and reporting</strong> for lead-scoring models, keeping a probability-calibrated version only when it reduced log loss, so scores stay reliable as CRM data changes.</li>
+</ul>
+
+<p class="subgroup">MMM &amp; Attribution</p>
+<ul>
+  <li><strong>Raised conversions by 15% and cut marketing spend by 20%</strong> by building a Media Mix Modeling platform with adstock and saturation curves, multi-objective Optuna tuning, seasonality effects and a per-channel budget optimizer.</li>
+  <li><strong>Improved campaign efficiency by 10%</strong> with a multi-touch attribution package that uses Markov chain and Shapley value models across revenue, closed-won and conversion data.</li>
+  <li>Combined attribution outputs with the MMM budget optimizer to produce channel-level spend recommendations under adstock carry-over and diminishing-returns effects, feeding weekly planning cycles.</li>
+</ul>
+
+<p class="subgroup">Applied GenAI, Agentic AI &amp; RAG</p>
+<ul>
+  <li>Built a <strong>production agentic chatbot and text-to-SQL reporting agent</strong> that let non-technical users query company data in plain language, routing questions across SQL, APIs and product documents (RAG), with query safety checks, conversation memory and automatic charts.</li>
+  <li>Built an <strong>AI procurement assistant</strong> for an electrical-supply distributor using LangGraph and FAISS, turning unstructured customer requests (RFQs) into ready-to-send quotes across a <strong>49,000-product catalog</strong>. Combines exact SKU lookup, cross-brand equivalents and semantic search with human approval of learned product rules, syncs price and stock from Dynamics 365 Business Central, and creates and emails PDF quotes.</li>
+  <li>Built a <strong>multi-tenant voice and text chatbot platform</strong> that turns a company's website and documents into an embeddable assistant, using LangGraph, pgvector and the OpenAI Realtime API. Added real-time voice with a video avatar, prompt-injection and harmful-content checks, rate limiting, LangSmith tracing, and lead capture to HubSpot.</li>
+  <li>Built an <strong>AI-powered B2B lead enrichment platform</strong> that completes company profiles from just a name or website using web scraping and LLMs, then finds and verifies professional email addresses. Created an <strong>in-house knowledge hub</strong> of company and contact records, with <strong>rules</strong> that match companies and job roles, remove duplicates and leave uncertain values blank.</li>
+  <li>Built a <strong>Google Ads MCP server</strong> that lets AI agents query live campaign data in plain language. Uses FAISS search over the Google Ads schema to find the right fields before writing each query, and returns results as tables, JSON or CSV over streamable HTTP.</li>
+  <li>Built a <strong>JSON-LD generation agent</strong> that crawls website sitemaps and creates structured markup for SEO, validated against schema.org. Created an <strong>in-house knowledge hub</strong> covering 30+ Google structured-data types, with <strong>rules</strong> for required fields and linking related entities. <strong>Optimized LLM cost with a template-based design:</strong> the AI writes one reusable template per page type, every other page is filled without an AI call, and the AI runs again only when a page's layout changes.</li>
+  <li>Added <strong>quality and safety controls to LLM services</strong>: LangSmith tracing, LLM-as-judge scoring, prompt-injection defense, role-based access and human approval steps.</li>
+</ul>
+</section>
+
+<section>
+<h2>Projects</h2>
+<ul>
+  <li><strong>LLM &amp; RAG Evaluation Suite</strong> (DeepEval, LangSmith, Chroma): tests a RAG system on retrieval, answer quality, safety, latency and cost, and returns a pass, review or fail result against a saved baseline, with tolerances set from measured run-to-run noise. Also scores live traces automatically and compares 5 LLMs on 20 hard text-to-SQL questions.</li>
+</ul>
+</section>
+
+<section>
+<h2>Education</h2>
+<div class="edu">
+  <span class="school">M.Tech, Artificial Intelligence &amp; Data Science Engineering</span> — Indian Institute of Technology, Patna <em>(2026)</em>
+</div>
+<div class="edu">
+  <span class="school">B.Tech, Computer Science &amp; Engineering</span> — Lovely Professional University <em>(2022)</em>
+</div>
+</section>
+
+<section>
+<h2>Certifications</h2>
+<p class="pill-list">Transformers for NLP (Coursera) · TensorFlow Developer Professional Certificate · Google Data Analytics Professional Certificate · Feature Engineering for Machine Learning (Udemy)</p>
+</section>
+
+<section>
+<h2>Publication</h2>
+<p><em>Stock Market Prediction Using Deep Learning, NLP &amp; Statistics</em> — ISSN 2278-4632 (2021). Designed an algorithm incorporating hidden market factors to enhance price-prediction accuracy.</p>
+</section>
+
+</body>
+</html>
