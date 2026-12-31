@@ -1,220 +1,121 @@
-<!DOCTYPE html>
-<!-- Designined by Vaibhav -->
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="UTF-8">
-    <title>Vaibhav's Portfolio Website </title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Fontawesome CDN Link -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"/>
-     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   </head>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vaibhav Kumar, data and AI scientist</title>
+  <meta name="description" content="Vaibhav Kumar builds machine learning models and AI agents for marketing and sales teams.">
+  <meta name="theme-color" content="#0c1035">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314183f'/%3E%3Cpath d='M5 26C9 12 16 8 27 7' fill='none' stroke='%23ff9d7a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
 <body>
-  <script>!function () {var reb2b = window.reb2b = window.reb2b || [];if (reb2b.invoked) return;reb2b.invoked = true;reb2b.methods = ["identify", "collect"];reb2b.factory = function (method) {return function () {var args = Array.prototype.slice.call(arguments);args.unshift(method);reb2b.push(args);return reb2b;};};for (var i = 0; i < reb2b.methods.length; i++) {var key = reb2b.methods[i];reb2b[key] = reb2b.factory(key);}reb2b.load = function (key) {var script = document.createElement("script");script.type = "text/javascript";script.async = true;script.src = "https://s3-us-west-2.amazonaws.com/b2bjsstore/b/" + key + "/reb2b.js.gz";var first = document.getElementsByTagName("script")[0];first.parentNode.insertBefore(script, first);};reb2b.SNIPPET_VERSION = "1.0.1";reb2b.load("1W6Z57HP5LOX");}();</script>
-  <!-- Move to up button -->
-  <div class="scroll-button">
-    <a href="#home"><i class="fas fa-arrow-up"></i></a>
-  </div>
-  <!-- navgaition menu -->
-  <nav>
-    <div class="navbar">
-      <div class="logo"><a href="#">Portfolio</a></div>
-      <ul class="menu">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <div class="cancel-btn">
-            <i class="fas fa-times"></i>
-          </div>
-      </ul>
-      <p align="right"> 
-        <a href="https://www.linkedin.com/in/amvaibhavkumar/" target="_blank" rel="noreferrer"> <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="bash" width="40" height="40"/> </a>
-        <a href="https://github.com/am-vaibhav/" target="_blank" rel="noreferrer"> <img src="https://cdn.cdnlogo.com/logos/g/55/github.svg" alt="aws" width="40" height="40"/> </a> 
-      <!--  <a href="https://stackoverflow.com/users/" target="_blank" rel="noreferrer"> <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Stack_Overflow_icon.svg/768px-Stack_Overflow_icon.svg.png" alt="bash" width="40" height="40"/> </a>  -->
-    </p>
-    </div>
-    <div class="menu-btn">
-      <i class="fas fa-bars"></i>
-    </div>
-  </nav>
+  <a class="skip" href="#work">Skip to my work</a>
 
-<!-- Home Section Start -->
- <section class="home" id="home">
-   <div class="home-content">
-     <div class="text">
-       <div class="text-one">Hello,</div>
-       <div class="text-two">I'm Vaibhav</div>
-       <div class="text-three">Data Scientist</div>
-       <div class="text-four">At Diggrowth</div>
-     </div>
-     <div class="button">
-       <!-- <button>Hire Me </button> -->
-       <!-- <a href="https://www.google.com"><button>Hire Me</button></a> -->
-       <a class="fcc-btn" href="https://www.linkedin.com/in/amvaibhavkumar/">Hire me</a>  
-     </div>
-   </div>
- </section>
-
-</div>
-<!-- About Section Start -->
-<section class="about" id="about">
-  <div class="content">
-    <div class="title"><span>About Me</span></div>
-  <div class="about-details">
-    <div class="left">
-      <img src="images/about.png" alt="">
+  <header class="hero" id="top">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="wrap nav">
+      <a class="name" href="#top">Vaibhav Kumar</a>
+      <nav aria-label="Main"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
     </div>
-    <div class="right">
-      <div class="topic">Summary</div>
-      <p>Data Scientist with 2+ years of experience using ML algorithms. Extensive knowledge of statistics and Python. <br> <br>
-      Proficient in Sklearn, TensorFlow, Numpy, Pandas, and Matplotlib. Experience in fine-tuning large language models and transformers for NLP tasks.</p>
-      <div class="button">
-        <!-- <button>Download CV</button> -->
-        <a href="cv/vaibhav_cv.pdf"><button>Download CV</button></a>
+    <div class="wrap opening">
+      <h1>I build models that show where marketing money works.</h1>
+      <p class="lead">I'm Vaibhav Kumar, a data and AI scientist with more than four years of building machine learning and AI agents.</p>
+      <form id="ask" class="ask">
+        <label for="question">Ask about my work</label>
+        <div class="field"><input id="question" type="text" autocomplete="off" maxlength="120" placeholder="What AI agents have you built?"><button type="submit">Ask</button></div>
+      </form>
+      <div class="chips" id="chips">
+        <button type="button" data-topic="marketing">Marketing spend</button>
+        <button type="button" data-topic="leads">Lead scoring</button>
+        <button type="button" data-topic="agents">AI agents</button>
+        <button type="button" data-topic="experience">Experience</button>
       </div>
+      <div class="answer" id="answer" aria-live="polite"><p class="hint">Pick a question and watch the shape change. The answers are written in advance, not generated.</p></div>
     </div>
-  </div>
-  </div>
-</section>
+    <button class="motion" id="motion" type="button">Pause motion</button>
+  </header>
 
-<!-- My Skill Section Start -->
-<!-- Section Tag and Other Div will same where we need to put same CSS -->
-<section class="skills" id="skills">
- <div class="content">
-   <div class="title"><span>My Skills</span></div>
-   <div class="skills-details">
-     <div class="text">
-       <div class="topic"><b>#</b></div>
-       <p><b>We know that AI technologies are transforming the world of work and that today’s workforce will need to learn new skills and learn to continually adapt as new occupations emerge</b></p>
-       <div class="experience">
-         <div class="num">2+</div>
-         <div class="exp">Years Of <br> Experience</div>
-       </div>
-     </div>
-     <div class="boxes">
-       <div class="box">
-         <div class="topic">Python</div>
-         <div class="per">90%</div>
-       </div>
-       <div class="box">
-         <div class="topic">Machine Learning</div>
-         <div class="per">80%</div>
-       </div>
-       <div class="box">
-         <div class="topic">Fast API</div>
-         <div class="per">80%</div>
-       </div>
-       <div class="box">
-         <div class="topic">MySQL</div>
-         <div class="per">70%</div>
-       </div>
-     </div>
-   </div>
- </div>
-</section>
+  <main>
+    <section class="results wrap" aria-label="Results">
+      <p><strong>20%</strong> more sales conversions, from lead scoring</p>
+      <p><strong>20%</strong> less marketing spend, from media mix modeling</p>
+      <p><strong>10%</strong> better campaign efficiency, from attribution</p>
+    </section>
 
-<!-- My Services Section Start -->
- <section class="services" id="services">
-   <div class="content">
-     <div class="title"><span>My Services</span></div>
-     <div class="boxes">
+    <div id="work">
+      <section class="project tint" id="procurement"><div class="wrap">
+        <h2>From messy request to finished quote.</h2>
+        <p class="about">An AI procurement assistant for an electrical-supply distributor. It searches 49,000 products, checks price and stock, and learns product rules only after a person approves them.</p>
+        <div class="show quote" role="img" aria-label="Example: a customer request becomes a quote with three matched products">
+          <p class="paper">Hi, need 40 of the 20 amp breakers and a roll of 12 gauge wire. Also 10 of those grey boxes. Same as last time if you have it.</p>
+          <div class="sheet"><p style="--n:1"><span>20 A breaker, 1-pole</span><span>40</span><em>Exact match</em></p><p style="--n:2"><span>12 AWG wire, 500 ft</span><span>1</span><em>Equivalent</em></p><p style="--n:3"><span>PVC junction box, grey</span><span>10</span><em>Past order</em></p><strong style="--n:4">Quote ready to send</strong></div>
+        </div>
+        <p class="tools">LangGraph, FAISS, Dynamics 365. Sample data.</p>
+      </div></section>
 
-       <div class="box">
-         <div class="icon">
-           <!-- <i class="fas fa-desktop"></i> -->
-           <!-- <a target="_blank" href="https://icons8.com/icon/33039/amazon-web-services">Amazon Web Services</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a> -->
-       <img src="images/llm.png" alt="LLM" width="48px" height="48px">
-          </div>
-       <div class="topic">Generative AI</div>
-       <p>Architected and implemented a generative AI system customized by fine-tuning for precise for specific use case.</p>
-     </div>
+      <section class="project" id="mix"><div class="wrap">
+        <h2>Move the budget to where it still grows.</h2>
+        <p class="about">A media mix model that measures what each channel really adds, then finds the best split within set limits. It raised conversions by 15% and cut spend by 20%.</p>
+        <div class="show mix">
+          <div class="toggle" role="group" aria-label="Budget to show"><button type="button" data-mix="now" aria-pressed="true">Budget now</button><button type="button" data-mix="best" aria-pressed="false">Recommended</button></div>
+          <div class="bars" id="bars" aria-live="polite"></div>
+        </div>
+        <p class="tools">Python, Optuna. Sample data.</p>
+      </div></section>
 
-       <div class="box">
-         <div class="icon">
-           <!-- <i class="fas fa-paint-brush"></i> -->
-           <img src="images/lead_score.png" alt="lead_score" width="48px" height="48px">
-       </div>
-       <div class="topic">Lead and Accounnt Scoring</div>
-       <p>Machine learning algorithm to determine the propensity score for lead-to-customer conversion and for companies-to-customer to improve conversion rates.</p>
-     </div>
+      <section class="project dark" id="chatbot"><div class="wrap">
+        <h2>A website you can talk to.</h2>
+        <p class="about">A chatbot platform that turns a company's website and documents into an assistant visitors can type or speak to, with safety checks and lead capture built in.</p>
+        <div class="show chat" role="img" aria-label="Example: a visitor asks about shipping by voice and gets an answer"><div class="wave"><i style="--h:20%;--d:0.0s"></i><i style="--h:38%;--d:0.7s"></i><i style="--h:62%;--d:0.4s"></i><i style="--h:45%;--d:0.1s"></i><i style="--h:80%;--d:0.8s"></i><i style="--h:100%;--d:0.5s"></i><i style="--h:70%;--d:0.2s"></i><i style="--h:48%;--d:0.9s"></i><i style="--h:84%;--d:0.6s"></i><i style="--h:60%;--d:0.3s"></i><i style="--h:34%;--d:0.0s"></i><i style="--h:52%;--d:0.7s"></i><i style="--h:76%;--d:0.4s"></i><i style="--h:42%;--d:0.1s"></i><i style="--h:24%;--d:0.8s"></i><i style="--h:58%;--d:0.5s"></i><i style="--h:90%;--d:0.2s"></i><i style="--h:66%;--d:0.9s"></i><i style="--h:40%;--d:0.6s"></i><i style="--h:28%;--d:0.3s"></i><i style="--h:18%;--d:0.0s"></i></div><p>Do you ship to Canada?</p><p class="reply">Yes, in 5 to 7 days. Want me to send you the rates?</p></div>
+        <p class="tools">LangGraph, pgvector, OpenAI Realtime API. Sample data.</p>
+      </div></section>
 
-       <div class="box">
-         <div class="icon">
-           <!-- <i class="fas fa-chart-line"></i> -->
-           <img src="images/markov.png" alt="markov" width="48px" height="48px">
-       </div>
-       <div class="topic">Marketing Attribution Model</div>
-       <p>Data Driven Attribution Model like Markov Chain Attribution Model to analyze the customer journey and identify the most effective touchpoints for conversion.</p>
-     </div>
-       <div class="box">
-         <div class="icon">
-           <!-- <i class="fab fa-android"></i> -->
-           <img src="images/mmm.png" alt="marketing mix model" width="48px" height="48px">
-       </div>
-       <div class="topic">Media Mix Modeling</div>
-       <p>Machine learning algorithm for budget optimization with carry-over effect and diminishing effect.</p>
-     </div>
-       <div class="box">
-         <div class="icon">
-           <!-- <i class="fas fa-camera-retro"></i> -->
-           <img src="images/resume_parser.png" alt="resume_parser" width="48px" height="48px">
-       </div>
-       <div class="topic">Resume Parser</div>
-       <p>Extract information from resumes using generative AI and fetch photos from resumes using a face detection algorithm</p>
-     </div>
-       <div class="box">
-         <div class="icon">
-           <!-- <i class="fas fa-tablet-alt"></i> -->
-           <img src="images/forecasting.png" alt="forecasting lead" width="48px" height="48px">
-       </div>
-       <div class="topic">Forecasting</div>
-       <p>Forecasting is essential in business for predicting future trends, making informed decisions, and optimizing resources to anticipate demand, manage inventory, and achieve strategic objectives.</p>
-     </div>
-   </div>
-   </div>
- </section>
- 
-<!-- Paper -->
-<section class="paper" id="paper">
-  <div class="content">
-    <div class="title"><span>Research Paper</span></div>
-    <div class="text">
-      <div class="topic">Stock Market Prediction</div>
-      <p>Design the algorithm using deep learning, Natural language Processing, and Statistics to predict the stock price. <br>
-	We consider the hidden factors involved in the stock market to improve accuracy. </p>
-      <div class="button">
-        <!-- <button>Download Certificate</button> -->
-        <a href="paper/13(1).pdf"><button>Download Certificate</button></a><br><br>
-        <a href="paper/13.pdf"><button>Download Paper</button></a>
+      <section class="project tint" id="leads"><div class="wrap">
+        <h2>Know who is ready to buy.</h2>
+        <p class="about">A lead-scoring platform that ranks contacts, deals and accounts from HubSpot, Salesforce and Marketo, and retrains on a schedule. It raised sales conversions by 20%.</p>
+        <div class="show leads" role="img" aria-label="Example: three leads graded A, B and C"><p><b>A</b><span>Software firm, 400 staff</span><i style="--w:91%"></i></p><p><b>B</b><span>Retail group, 90 staff</span><i style="--w:58%"></i></p><p><b>C</b><span>Student sign-up</span><i style="--w:12%"></i></p></div>
+        <p class="tools">XGBoost, LightGBM, PyCaret. Sample data.</p>
+      </div></section>
+
+      <section class="pair wrap" id="ads">
+        <div><h2>Ads that pass 14 checks first.</h2><p class="about">An agent that writes B2B ads in 12 formats for LinkedIn, Google and 6sense, then checks brand rules, claims and length.</p>
+          <div class="show ad" role="img" aria-label="Example: a generated ad passing three checks"><p class="paper">See which leads are ready to buy, before your competitors do.</p><ul><li>Fits the character limit</li><li>Claim backed by a source</li><li>Follows brand rules</li></ul></div><p class="tools">LangGraph, LLM review. Sample data.</p></div>
+        <div><h2>Ask your ad account anything.</h2><p class="about">A Google Ads MCP server that lets AI agents answer plain-language questions with live campaign data.</p>
+          <div class="show table" role="img" aria-label="Example: a question about campaigns answered with a small table"><p class="paper">Which campaigns cost the most per lead?</p><div class="sheet"><p><span>Generic, US</span><em>$97</em></p><p><span>Webinar, UK</span><em>$64</em></p><p><span>Brand, US</span><em>$18</em></p></div></div><p class="tools">MCP, FAISS, Google Ads API. Sample data.</p></div>
+      </section>
+    </div>
+
+    <section id="skills" class="wrap plain">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>Predicting and scoring</dt><dd>Python, SQL, scikit-learn, XGBoost, LightGBM, PyCaret, PyTorch, Optuna, SHAP</dd></div>
+        <div><dt>Measuring marketing</dt><dd>Media mix modeling, multi-touch attribution, budget optimization, Prophet forecasting</dd></div>
+        <div><dt>Building AI agents</dt><dd>LangGraph, LangChain, OpenAI API, RAG, MCP, text-to-SQL</dd></div>
+        <div><dt>Checking quality and safety</dt><dd>DeepEval, LangSmith, LLM-as-judge, prompt-injection defense, human approval steps</dd></div>
+        <div><dt>Storing and searching data</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, FAISS, ChromaDB, pgvector</dd></div>
+        <div><dt>Shipping and running</dt><dd>FastAPI, Docker, Kubernetes, AWS, GitLab CI/CD, MLflow, Airflow, Grafana</dd></div>
+      </dl>
+    </section>
+
+    <section id="background" class="wrap plain">
+      <h2>Background</h2>
+      <div class="background">
+        <div><h3>Experience</h3><p><strong>Data Scientist, Growth Natives</strong></p><p>Mohali, May 2022 to present</p></div>
+        <div><h3>Education</h3><p><strong>M.Tech, AI and Data Science Engineering</strong></p><p>Indian Institute of Technology, Patna, 2026</p><p class="gap"><strong>B.Tech, Computer Science and Engineering</strong></p><p>Lovely Professional University, 2022</p></div>
+        <div><h3>Research paper</h3><p><strong>Stock Market Prediction Using Deep Learning, NLP &amp; Statistics</strong></p><p>ISSN 2278-4632, 2021</p></div>
+        <div><h3>Certifications</h3><ul><li>TensorFlow Developer Professional Certificate</li><li>Google Data Analytics Professional Certificate</li><li>Transformers for NLP, Coursera</li><li>Feature Engineering for Machine Learning, Udemy</li></ul></div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
+  </main>
 
-<!-- Contact Me section Start -->
-<section class="contact" id="contact">
-  <div class="content">
-    <div class="title"><span>Contact Me</span></div>
-    <div class="text">
-      <div class="topic">Have Any Project?</div>
-      <p>Why wait, lets plan to connect. Connection and community improve engagement, retention, and well-being </p>
-      <div class="button">
-        <!-- <button>Let's Chat</button> -->
-        <a class="fcc-btn" href="https://www.linkedin.com/in/amvaibhavkumar/">Let's Chat</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Footer Section Start -->
-<footer>
-  <div class="text">
-    <span>Created By <a href="#">Vaibhav</a> | &#169; 2024 All Rights Reserved</span>
-  </div>
-</footer>
-
-  <script src="script.js"></script>
+  <footer id="contact" class="contact"><div class="wrap">
+    <h2>Let's talk about your data.</h2>
+    <div class="links"><a class="button" href="mailto:vaibhav.vaibhav.rai009@gmail.com">Email me</a><a href="https://www.linkedin.com/in/amvaibhavkumar/">LinkedIn</a><a href="https://github.com/am-vaibhav">GitHub</a></div>
+  </div></footer>
 </body>
 </html>
