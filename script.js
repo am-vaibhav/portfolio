@@ -88,7 +88,7 @@ function draw() {
     const z1 = x * sy + z * cy;
     const y1 = y * cp + z1 * sp;
     const depth = 3.6 / (3.6 - y * sp + z1 * cp);
-    const size = Math.max(0.7, (phone ? 1.5 : 2.3) * depth * depth);
+    const size = Math.max(0.7, (phone ? 1.5 : 2.3 * Math.max(1, width / 1280)) * depth * depth);
     pen.globalAlpha = Math.max(0.35, Math.min(1, (depth - 0.55) * 1.7));
     pen.fillStyle = palette[Math.max(0, Math.min(23, Math.round(colour * 23)))];
     pen.fillRect(centreX + x1 * scale * depth, centreY - y1 * scale * depth, size, size);
