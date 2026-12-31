@@ -1,213 +1,308 @@
+const root = document.documentElement;
 const get = (id) => document.getElementById(id);
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.documentElement.classList.add('js');
-
-/* 3D scene: one set of points that rearranges to match the topic.
-   Each shape returns [x, y, z, colour], where colour runs from 0 (blue) to 1 (coral). */
-const COUNT = 2704;
-const SIDE = 52;
-const random = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
-const spread = () => (random() + random() + random() - 1.5) / 1.5;
-
-const hubs = Array.from({ length: 16 }, (_, i) => {
-  const y = 1 - (2 * i + 1) / 16;
-  const r = Math.sqrt(1 - y * y);
-  return [r * Math.cos(i * 2.4), y, r * Math.sin(i * 2.4)];
+const book = get('book'), desk = get('desk');
+const pages = [...book.querySelectorAll('.page')];
+const boards = book.querySelectorAll('.board');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+root.classList.add('js');
+pages.forEach((page, i) => {
+  if (page.classList.contains('cover')) return;
+  page.append(Object.assign(document.createElement('span'), { className: 'folio', textContent: i }));
 });
-const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-const edges = hubs.flatMap((hub, i) => hubs
-  .map((other, j) => [distance(hub, other), i, j])
-  .filter(([, , j]) => j !== i).sort((a, b) => a[0] - b[0]).slice(0, 3));
 
-const shapes = {
-  // Sales rising and levelling off as spend grows in two channels
-  marketing: (i) => {
-    const u = (i % SIDE) / (SIDE - 1);
-    const v = Math.floor(i / SIDE) / (SIDE - 1);
-    const sales = (1 - Math.exp(-u * 4)) * 0.55 + (1 - Math.exp(-v * 2.2)) * 0.5;
-    return [(u - 0.5) * 2.1, sales * 1.7 - 0.85, (v - 0.5) * 2.1, sales];
-  },
-  // Three groups of leads: grades A, B and C
-  leads: (i) => {
-    const grade = i % 6 < 1.5 ? 0 : i % 6 < 3.5 ? 1 : 2;
-    const [x, y, z, size, colour] = [[0.8, 0.72, 0.2, 0.3, 1], [0, 0.05, -0.35, 0.4, 0.55], [-0.8, -0.62, 0.2, 0.52, 0]][grade];
-    return [x + spread() * size, y + spread() * size, z + spread() * size, colour];
-  },
-  // Agents and tools passing work to each other
-  agents: (i) => {
-    if (i % 3 === 0) {
-      const hub = hubs[(i / 3) % hubs.length];
-      return [...hub.map((n) => n * 1.02 + spread() * 0.09), 1];
-    }
-    const [, a, b] = edges[i % edges.length];
-    const t = random();
-    return [0, 1, 2].map((k) => (hubs[a][k] + (hubs[b][k] - hubs[a][k]) * t) * 1.02).concat(0.1);
-  },
-  // A rising path with a turn for each year
-  experience: (i) => {
-    const t = i / COUNT;
-    const angle = t * Math.PI * 9;
-    const r = 0.95 - t * 0.35;
-    return [Math.cos(angle) * r + spread() * 0.06, t * 2 - 1 + spread() * 0.05, Math.sin(angle) * r + spread() * 0.06, t];
-  },
-};
+let single = false, at = 0, W = 0, H = 0;
+let leaf = null;                 // the leaf being turned: { from, to, forward, t, strips }
+let queue = null, frame = 0;     // where to go next, and the running animation
+const last = () => (single ? pages.length - 1 : pages.length / 2);
+const right = (s) => (single ? pages[s] : pages[2 * s]);
+const left = (s) => (single ? undefined : pages[2 * s - 1]);
+const spreadOf = (i) => (single ? i : Math.ceil(i / 2));
+const firstOf = (s) => (single ? s : Math.max(0, 2 * s - 1));
+const clamp = (n) => Math.max(0, Math.min(1, n));
+const smooth = (n) => n * n * (3 - 2 * n);
 
-const canvas = get('scene');
-const pen = canvas.getContext('2d');
-const palette = Array.from({ length: 24 }, (_, i) => {
-  const t = i / 23;
-  return `rgb(${[[120, 160, 255], [255, 157, 122]].reduce((a, b) => a.map((n, k) => Math.round(n + (b[k] - n) * t)))})`;
-});
-const build = (name) => Array.from({ length: COUNT }, (_, i) => shapes[name](i));
-let target = build('marketing');
-const points = target.map(([x, , z]) => [x * 1.6, -1, z * 1.6, 0]);
-let width, height, last = 0, turn = 0.6, tiltX = 0, tiltY = 0, aimX = 0, aimY = 0;
-let paused = reduced, visible = true, frame = 0;
-
-function resize() {
-  const ratio = Math.min(devicePixelRatio || 1, 2);
-  width = canvas.clientWidth;
-  height = canvas.clientHeight;
-  canvas.width = width * ratio;
-  canvas.height = height * ratio;
-  pen.setTransform(ratio, 0, 0, ratio, 0, 0);
-  if (paused) draw();
+/* Size: fill the window, then set one font size that scales everything */
+function size() {
+  if (!root.classList.contains('book')) return;
+  finish();
+  const page = firstOf(at), was = single;
+  single = innerWidth < 900 || innerWidth < innerHeight;
+  root.classList.toggle('single', single);
+  if (single !== was) at = spreadOf(page);
+  const barH = get('bar').offsetHeight;
+  H = Math.max(single ? 540 : 480, innerHeight - barH - (single ? 34 : 64));
+  W = single ? Math.min(innerWidth - 34, H * .8) : Math.min((innerWidth - 90) / 2, H * 1.02);
+  book.style.setProperty('--w', `${W}px`);
+  book.style.setProperty('--h', `${H}px`);
+  book.style.fontSize = `${single ? Math.min(W / 21.5, H / 38) : Math.min(W / 34, H / 39)}px`;
+  desk.style.minHeight = `${H + 30}px`;
+  settle();
 }
 
-function draw() {
-  const phone = width <= 820;
-  const scale = phone ? Math.min(width * 0.25, 108) : Math.min(width * 0.195, height * 0.33);
-  const centreX = phone ? width / 2 : width * 0.765;
-  const centreY = phone ? 200 : height * 0.5;
-  const yaw = turn + tiltX;
-  const pitch = 0.42 + tiltY;
-  const [cy, sy, cp, sp] = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)];
-  pen.clearRect(0, 0, width, height);
-  for (const [x, y, z, colour] of points) {
-    const x1 = x * cy - z * sy;
-    const z1 = x * sy + z * cy;
-    const y1 = y * cp + z1 * sp;
-    const depth = 3.6 / (3.6 - y * sp + z1 * cp);
-    const size = Math.max(0.7, (phone ? 1.5 : 2.3 * Math.max(1, width / 1280)) * depth * depth);
-    pen.globalAlpha = Math.max(0.35, Math.min(1, (depth - 0.55) * 1.7));
-    pen.fillStyle = palette[Math.max(0, Math.min(23, Math.round(colour * 23)))];
-    pen.fillRect(centreX + x1 * scale * depth, centreY - y1 * scale * depth, size, size);
-  }
-}
+const shiftOf = (s) => (single ? 0 : s === 0 ? -W / 2 : s === last() ? W / 2 : 0);
+let tiltX = 0, tiltY = 0;
+function place(shift) { book.style.transform = `translateX(${shift}px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`; book.dataset.x = shift; }
 
-function tick(now) {
-  const dt = Math.min(now - last, 50) / 1000;
-  last = now;
-  const ease = 1 - Math.exp(-dt * 4);
-  for (let i = 0; i < COUNT; i++) for (let k = 0; k < 4; k++) points[i][k] += (target[i][k] - points[i][k]) * ease;
-  turn += dt * 0.16;
-  tiltX += (aimX - tiltX) * ease;
-  tiltY += (aimY - tiltY) * ease;
-  draw();
-  frame = !paused && visible ? requestAnimationFrame(tick) : 0;
-}
-
-function run() {
-  if (paused || !visible || frame) return;
-  last = performance.now();
-  frame = requestAnimationFrame(tick);
-}
-
-function show(shape) {
-  target = build(shape);
-  if (paused) { target.forEach((p, i) => { points[i] = [...p]; }); draw(); }
-}
-
-const motion = get('motion');
-const labelMotion = () => { motion.textContent = paused ? 'Play motion' : 'Pause motion'; };
-motion.addEventListener('click', () => { paused = !paused; labelMotion(); run(); });
-document.querySelector('.hero').addEventListener('pointermove', (e) => {
-  aimX = (e.clientX / width - 0.5) * 0.7;
-  aimY = (e.clientY / height - 0.5) * 0.35;
-});
-new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run(); }).observe(canvas);
-addEventListener('resize', resize);
-labelMotion();
-if (paused) show('marketing');
-resize();
-
-/* Ask bar: matches a question to one of the prepared answers below. */
-const topics = {
-  marketing: { shape: 'marketing', words: /market|spend|budget|mmm|media|attribution|roi|channel|result|forecast/, link: ['#mix', 'See the media mix model'],
-    text: 'I built a media mix model that raised conversions by 15% and cut marketing spend by 20%. It finds the point where each channel stops paying off, which is the curve you see here. My attribution work improved campaign efficiency by another 10%.' },
-  leads: { shape: 'leads', words: /lead|scor|sales|crm|hubspot|salesforce|predict|machine|\bml\b|model/, link: ['#leads', 'See lead scoring'],
-    text: 'I built a platform that grades leads A, B or C by how likely they are to buy, so sales teams call the right people first. It raised sales conversions by 20%.' },
-  agents: { shape: 'agents', words: /agent|\bai\b|genai|llm|\brag\b|chat|bot|gpt|langgraph|mcp|voice|quote|procure/, link: ['#procurement', 'See the AI agents'],
-    text: 'I have built agents that turn customer requests into quotes, talk to website visitors and answer questions about live Google Ads data. Most of them run on LangGraph.' },
-  ads: { shape: 'agents', words: /\bads?\b|google/, link: ['#google-ads', 'See the Google Ads server'],
-    text: 'I have built a server that lets AI agents query live Google Ads data in plain language, so people can ask about their campaigns without writing queries.' },
-  enrichment: { shape: 'leads', words: /enrich|company data|company profile|scrap|knowledge hub/, link: ['#enrichment', 'See the lead enrichment platform'],
-    text: 'I built a platform that turns a company name or website into a full profile and finds verified work emails. It has its own knowledge hub, and rules that remove duplicates and leave uncertain values blank.' },
-  markup: { shape: 'agents', words: /\bseo\b|json|schema|markup|structured data/, link: ['#json-ld', 'See the JSON-LD agent'],
-    text: 'I built an agent that adds structured markup to websites for search engines. The AI writes one template per page type and fills similar pages without another AI call, which keeps the cost down.' },
-  skills: { shape: 'agents', words: /skill|tool|stack|python|sql|tech|docker|aws|cloud|language|database/, link: ['#skills', 'See all my skills'],
-    text: 'I work mainly in Python and SQL. I use XGBoost and LightGBM for prediction, LangGraph for agents, and FastAPI, Docker and AWS to put them into production.' },
-  contact: { shape: 'experience', words: /contact|email|hire|reach|talk to you|linkedin|available/, link: ['#contact', 'Go to contact details'],
-    text: 'Email is the best way to reach me. You can also find me on LinkedIn.' },
-  experience: { shape: 'experience', words: /experience|year|work|job|company|career|educat|degree|stud|college|who|about|background|certif/, link: ['#background', 'See my background'],
-    text: 'I have been a data scientist at Growth Natives since May 2022. I studied computer science at Lovely Professional University, then AI and data science at IIT Patna.' },
-};
-const order = ['contact', 'enrichment', 'markup', 'marketing', 'ads', 'agents', 'leads', 'skills', 'experience'];
-
-function reply(text, link) {
-  const box = get('answer');
-  const line = document.createElement('p');
-  text.split(' ').forEach((word, i) => {
-    const span = document.createElement('span');
-    span.className = 'word';
-    span.style.setProperty('--i', i);
-    span.textContent = word;
-    line.append(span, ' ');
+function slots(l, r) {
+  pages.forEach((p) => {
+    p.classList.toggle('left', p === l);
+    p.classList.toggle('right', p === r);
+    if (p !== l && p !== r) p.classList.remove('up');
   });
-  const more = document.createElement('p');
-  const a = document.createElement('a');
-  [a.href, a.textContent] = link;
-  more.append(a);
-  box.replaceChildren(line, more);
+}
+function edges(l, r) {
+  const read = at / last();
+  boards[0].classList.toggle('on', !single && l);
+  boards[1].classList.toggle('on', r);
+  boards[0].style.setProperty('--k', read);
+  boards[1].style.setProperty('--k', 1 - read);
 }
 
-function answer(name) {
-  document.querySelectorAll('#chips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.topic === name));
-  if (!name) return reply('I haven\'t written an answer to that one. Try one of the topics above, or email me your question.', ['#contact', 'Go to contact details']);
-  show(topics[name].shape);
-  reply(topics[name].text, topics[name].link);
+/* The book at rest */
+function settle() {
+  slots(left(at), right(at));
+  edges(at > 0, at < last() || single);
+  place(shiftOf(at));
+  [left(at), right(at)].forEach((p) => p && p.classList.add('up'));
+  const shown = [left(at), right(at)].filter(Boolean);
+  get('where').textContent = at === 0 ? 'Cover' : at === last() ? 'The end' : `${shown[0].dataset.title}, page ${firstOf(at)} of ${pages.length - 2}`;
+  get('prev').disabled = at === 0;
+  get('next').disabled = at === last();
+  get('next').textContent = at === 0 ? 'Open the book' : 'Next page';
+  const id = shown.map((p) => p.id).find(Boolean);
+  if (id && id !== 'top') history.replaceState(null, '', `#${id}`);
+  else if (at === 0 && location.hash) history.replaceState(null, '', location.pathname + location.search);
 }
 
-get('chips').addEventListener('click', (e) => { if (e.target.dataset.topic) answer(e.target.dataset.topic); });
-get('ask').addEventListener('submit', (e) => {
+function copy(page, back) {
+  const c = page ? page.cloneNode(true) : Object.assign(document.createElement('div'), { className: 'page' });
+  c.classList.remove('left', 'right');
+  if (back) c.classList.add('rev');
+  c.removeAttribute('id');
+  c.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+  return c;
+}
+
+/* Lift the leaf between two spreads. t = 0 is flat on the right, t = 1 flat on the left. */
+function lift(to) {
+  const low = Math.min(at, to), forward = to > at;
+  const front = right(low), back = left(low + 1);
+  const stiff = front.classList.contains('hard');
+  const n = stiff ? 1 : 12, w = W / n;
+  const el = Object.assign(document.createElement('div'), { id: 'leaf', className: stiff ? 'stiff' : '' });
+  el.inert = true;
+  el.setAttribute('aria-hidden', 'true');
+  let parent = el;
+  const strips = Array.from({ length: n }, (_, i) => {
+    const strip = document.createElement('div');
+    strip.className = 'strip';
+    strip.style.cssText = `left:${i ? w : 0}px;width:${w}px`;
+    [['f', front, -i * w], ['b', back, -(W - (i + 1) * w)]].forEach(([side, page, x]) => {
+      const face = document.createElement('div');
+      face.className = `face ${side}`;
+      const c = copy(page, side === 'b');
+      c.style.left = `${x}px`;
+      face.append(c, document.createElement('u'));
+      strip.append(face);
+    });
+    parent.append(strip);
+    return (parent = strip);
+  });
+  book.append(el);
+  root.classList.add('turning');
+  slots(left(low), right(low + 1));
+  pages.forEach((p) => p.classList.remove('up'));
+  edges(low > 0, low + 1 < last() || (single && low + 1 <= last()));
+  leaf = { el, strips, low, to, forward, stiff, t: forward ? 0 : 1 };
+  bend(leaf.t);
+}
+
+function bend(t) {
+  const { strips, stiff, forward, low, el } = leaf, n = strips.length;
+  leaf.t = t;
+  let before = 0;
+  const shades = [];
+  strips.forEach((strip, i) => {
+    // The free edge leads and the spine follows, which curls the paper
+    const lag = stiff ? 0 : .42 * (1 - i / (n - 1));
+    const p = forward ? t : 1 - t;
+    const own = smooth(clamp(p * 1.42 - lag));
+    const turned = stiff ? smooth(p) : own;
+    const angle = -180 * (forward ? turned : 1 - turned);
+    strip.style.transform = `rotateY(${angle - before}deg)`;
+    before = angle;
+    shades.push(Math.sin(-angle * Math.PI / 180) * .18);
+  });
+  // Blend each strip's shade into its neighbours, so the curl looks smooth
+  const mid = (i, j) => (((shades[i] ?? shades[j]) + shades[j]) / 2).toFixed(3);
+  strips.forEach((strip, i) => {
+    strip.style.setProperty('--s', mid(i - 1, i));
+    strip.style.setProperty('--e', mid(i + 1, i));
+  });
+  el.style.transform = `translateZ(${2 + Math.sin(t * Math.PI) * 6}px)`;
+  const a = shiftOf(low), b = shiftOf(low + 1);
+  place(a + (b - a) * smooth(t));
+  // The page being uncovered starts to stand up before the leaf lands
+  const next = forward ? right(low + 1) : left(low);
+  if (next && (forward ? t > .72 : t < .28)) next.classList.add('up');
+}
+
+function finish() {
+  if (!leaf) return;
+  cancelAnimationFrame(frame);
+  if (!leaf.back) at = leaf.to;
+  leaf.el.remove();
+  leaf = null;
+  root.classList.remove('turning');
+  settle();
+}
+
+/* Animate the lifted leaf to its end, or back where it came from */
+function run(ms, back = false) {
+  leaf.back = back;
+  const start = leaf.t, end = leaf.forward !== back ? 1 : 0;
+  const time = Math.max(120, ms * Math.abs(end - start));
+  let began = 0;
+  const step = (now) => {
+    began ||= now;
+    const k = clamp((now - began) / time);
+    bend(start + (end - start) * (start === 0 || start === 1 ? k : 1 - (1 - k) ** 2));
+    if (k < 1) { frame = requestAnimationFrame(step); return; }
+    finish();
+    follow();
+  };
+  frame = requestAnimationFrame(step);
+}
+
+function follow() {
+  if (queue === null || queue === at) { queue = null; return; }
+  const far = Math.abs(queue - at), way = Math.sign(queue - at);
+  if (far > 4) { at = queue - way * 4; settle(); }   // riffle through at most four leaves
+  lift(at + way);
+  run(far > 1 ? 330 : leaf.stiff ? 1300 : 1050);
+}
+function go(s) {
+  stopOpening();
+  s = Math.max(0, Math.min(last(), s));
+  if (still) { at = s; settle(); return; }
+  queue = s;
+  if (!leaf) follow();
+}
+const step = (way) => go((queue ?? at) + way);
+get('next').addEventListener('click', () => step(1));
+get('prev').addEventListener('click', () => step(-1));
+
+function visit(id) {
+  const i = pages.findIndex((p) => p.id === id);
+  if (i >= 0) go(spreadOf(i));
+}
+const isBook = () => root.classList.contains('book');
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (link && isBook()) { e.preventDefault(); visit(link.hash.slice(1)); }
+});
+addEventListener('hashchange', () => isBook() && visit(location.hash.slice(1)));
+addEventListener('keydown', (e) => {
+  if (!isBook() || e.target.matches('input') || e.altKey || e.ctrlKey || e.metaKey) return;
+  const way = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+  if (way) { e.preventDefault(); step(way); }
+  if (e.key === 'Home') go(0);
+  if (e.key === 'End') go(last());
+});
+
+/* Scrolling turns pages too, unless the window is too short and really scrolls */
+let rolled = 0, rest = 0;
+addEventListener('wheel', (e) => {
+  if (!isBook() || e.ctrlKey || root.scrollHeight > innerHeight + 4) return;
+  const now = performance.now();
+  if (leaf || now - rest < 350) { if (leaf) rest = now; rolled = 0; return; }
+  rolled += Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (Math.abs(rolled) > 70) { step(Math.sign(rolled)); rolled = 0; }
+}, { passive: true });
+
+/* Drag a page by its outer half, or swipe on a phone */
+let drag = null;
+desk.addEventListener('pointerdown', (e) => {
+  if (!isBook() || leaf || still || e.button || e.target.closest('a, button, input')) return;
+  const box = desk.getBoundingClientRect();
+  const x = (e.clientX - box.left) / box.width;
+  if (e.pointerType === 'mouse' && x > .3 && x < .7) return;
+  drag = { x: e.clientX, y: e.clientY, id: e.pointerId, side: x > .5 ? 1 : -1, touch: e.pointerType !== 'mouse', when: e.timeStamp };
+  if (!drag.touch) e.preventDefault();
+});
+addEventListener('pointermove', (e) => {
+  if (!drag || e.pointerId !== drag.id) return tilt(e);
+  const dx = e.clientX - drag.x;
+  if (!leaf) {
+    if (Math.abs(dx) < 8) return;
+    const way = dx < 0 ? 1 : -1;
+    if ((!drag.touch && way !== drag.side) || at + way < 0 || at + way > last()) { drag = null; return; }
+    stopOpening();
+    lift(at + way);
+    drag.way = way;
+  }
+  const far = clamp(-dx * drag.way / (W * (single ? 1 : 1.7)));
+  bend(leaf.forward ? far : 1 - far);
+});
+function drop(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag;
+  drag = null;
+  if (leaf) {
+    const done = leaf.forward ? leaf.t : 1 - leaf.t;
+    const quick = Math.abs(e.clientX - d.x) / (e.timeStamp - d.when) > .45;
+    run(900, e.type === 'pointercancel' || !(done > .33 || quick));
+  } else if (!d.touch && Math.abs(e.clientX - d.x) < 8 && e.type === 'pointerup') step(d.side);
+}
+addEventListener('pointerup', drop);
+addEventListener('pointercancel', drop);
+
+/* The book leans a little towards the pointer, so the pop-ups show their depth */
+function tilt(e) {
+  if (still || leaf || e.pointerType !== 'mouse' || !isBook()) return;
+  tiltY = (e.clientX / innerWidth - .5) * 5;
+  tiltX = (.5 - e.clientY / innerHeight) * 4;
+  place(+book.dataset.x);
+}
+
+/* Find a page */
+const finds = [['contact', /contact|email|hire|reach|linkedin|available/], ['enrichment', /enrich|company data|company profile|scrap|knowledge hub/], ['json-ld', /\bseo\b|json|schema|markup|structured data/], ['mix', /market|spend|budget|mmm|media|attribution|roi|channel|forecast/], ['google-ads', /\bads?\b|google|mcp/], ['chatbot', /chat|bot|voice|speak|website/], ['procurement', /agent|\bai\b|genai|llm|\brag\b|gpt|langgraph|quote|procure/], ['leads', /lead|scor|sales|crm|hubspot|salesforce|predict|machine|\bml\b|model/], ['skills', /skill|tool|stack|python|sql|tech|docker|aws|cloud|language|database/], ['background', /experience|year|work|job|company|career|educat|degree|stud|college|background|certif|paper|research/], ['about', /who|about|result/]];
+document.querySelector('.find').addEventListener('submit', (e) => {
   e.preventDefault();
-  const input = get('question');
-  const question = (input.value.trim() || input.placeholder).toLowerCase();
-  answer(order.find((name) => topics[name].words.test(question)));
+  const said = e.target.querySelector('[role=status]');
+  const words = get('question').value.trim().toLowerCase();
+  const hit = words && finds.find(([, match]) => match.test(words));
+  said.textContent = hit ? '' : 'No page on that. Try “lead scoring” or “Python”.';
+  if (!hit) return;
+  if (isBook()) visit(hit[0]); else get(hit[0]).scrollIntoView();
 });
 
-/* Budget example: sample shares for each channel. */
-const mixes = { now: [48, 22, 18, 12], best: [30, 34, 14, 22] };
-const names = ['Search', 'Social', 'Display', 'Video'];
-const colours = ['#8fb4ff', '#ff9d7a', '#c9b6ff', '#ffd98a'];
-const rows = names.map((name, i) => {
-  const row = document.createElement('p');
-  row.style.setProperty('--c', colours[i]);
-  row.append(Object.assign(document.createElement('span'), { textContent: name }), document.createElement('i'), document.createElement('b'));
-  get('bars').append(row);
-  return row;
-});
-function showMix(key) {
-  rows.forEach((row, i) => { row.style.setProperty('--v', mixes[key][i]); row.lastChild.textContent = `${mixes[key][i]}%`; });
-  document.querySelectorAll('[data-mix]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mix === key));
-}
-document.querySelectorAll('[data-mix]').forEach((b) => b.addEventListener('click', () => showMix(b.dataset.mix)));
-showMix('now');
+/* Budget example */
+document.querySelectorAll('[data-mix]').forEach((button) => button.addEventListener('click', () => {
+  document.querySelectorAll('.towers p').forEach((p) => {
+    p.style.setProperty('--v', p.dataset[button.dataset.mix]);
+    p.firstChild.textContent = `${p.dataset[button.dataset.mix]}%`;
+  });
+  document.querySelectorAll('[data-mix]').forEach((b) => b.setAttribute('aria-pressed', b === button));
+}));
 
-/* Play each project example once, when it comes into view. */
-const watcher = new IntersectionObserver((entries) => entries.forEach((entry) => {
-  if (!entry.isIntersecting) return;
-  entry.target.classList.add('seen');
-  watcher.unobserve(entry.target);
-}), { threshold: 0.35 });
-document.querySelectorAll('.show').forEach((el) => watcher.observe(el));
+get('mode').addEventListener('click', () => {
+  stopOpening();
+  finish();
+  queue = null;
+  const on = root.classList.toggle('book');
+  get('mode').textContent = on ? 'Read as one page' : 'Read as a book';
+  if (on) { scrollTo(0, 0); size(); }
+  else { root.classList.remove('single'); book.removeAttribute('style'); desk.removeAttribute('style'); pages[firstOf(at)].scrollIntoView(); }
+});
+
+/* Start: go straight to a linked page, or let the cover open by itself once */
+let opening = 0;
+function stopOpening() { clearTimeout(opening); opening = 0; }
+root.classList.add('book');
+const asked = pages.findIndex((p) => p.id && p.id === location.hash.slice(1));
+size();
+if (asked > 0) { at = spreadOf(asked); settle(); }
+else if (still) { at = 1; settle(); }
+else opening = setTimeout(() => { if (!leaf && at === 0) go(1); }, 1500);
+addEventListener('resize', size);

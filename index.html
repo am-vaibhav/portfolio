@@ -14,122 +14,33 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#work">Skip to my work</a>
-
-  <header class="hero" id="top">
-    <canvas id="scene" aria-hidden="true"></canvas>
-    <div class="wrap nav">
-      <a class="name" href="#top">Vaibhav Kumar</a>
-      <nav aria-label="Main"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
-    </div>
-    <div class="wrap opening">
-      <h1>I build models that show where marketing money works.</h1>
-      <p class="lead">I'm Vaibhav Kumar, a data and AI scientist with more than four years of building machine learning and AI agents.</p>
-      <form id="ask" class="ask">
-        <label for="question">Ask about my work</label>
-        <div class="field"><input id="question" type="text" autocomplete="off" maxlength="120" placeholder="What AI agents have you built?"><button type="submit">Ask</button></div>
-      </form>
-      <div class="chips" id="chips">
-        <button type="button" data-topic="marketing">Marketing spend</button>
-        <button type="button" data-topic="leads">Lead scoring</button>
-        <button type="button" data-topic="agents">AI agents</button>
-        <button type="button" data-topic="experience">Experience</button>
-      </div>
-      <div class="answer" id="answer" aria-live="polite"><p class="hint">Pick a question and watch the shape change. The answers are written in advance, not generated.</p></div>
-    </div>
-    <button class="motion" id="motion" type="button">Pause motion</button>
-  </header>
-
-  <main>
-    <section class="results wrap" aria-label="Results">
-      <p><strong>20%</strong> more sales conversions, from lead scoring</p>
-      <p><strong>20%</strong> less marketing spend, from media mix modeling</p>
-      <p><strong>10%</strong> better campaign efficiency, from attribution</p>
-    </section>
-
-    <div id="work">
-      <section class="project tint" id="procurement"><div class="wrap">
-        <h2>From messy request to finished quote.</h2>
-        <p class="about">An AI procurement assistant for an electrical-supply distributor. It searches 49,000 products, checks price and stock, and learns product rules only after a person approves them.</p>
-        <div class="show quote" role="img" aria-label="Example: a customer request becomes a quote with three matched products">
-          <p class="paper">Hi, need 40 of the 20 amp breakers and a roll of 12 gauge wire. Also 10 of those grey boxes. Same as last time if you have it.</p>
-          <div class="sheet"><p style="--n:1"><span>20 A breaker, 1-pole</span><span>40</span><em>Exact match</em></p><p style="--n:2"><span>12 AWG wire, 500 ft</span><span>1</span><em>Equivalent</em></p><p style="--n:3"><span>PVC junction box, grey</span><span>10</span><em>Past order</em></p><strong style="--n:4">Quote ready to send</strong></div>
-        </div>
-        <p class="tools">LangGraph, FAISS, Dynamics 365. Sample data.</p>
-      </div></section>
-
-      <section class="project" id="mix"><div class="wrap">
-        <h2>Move the budget to where it still grows.</h2>
-        <p class="about">A media mix model that measures what each channel really adds, then finds the best split within set limits. It raised conversions by 15% and cut spend by 20%.</p>
-        <div class="show mix">
-          <div class="toggle" role="group" aria-label="Budget to show"><button type="button" data-mix="now" aria-pressed="true">Budget now</button><button type="button" data-mix="best" aria-pressed="false">Recommended</button></div>
-          <div class="bars" id="bars" aria-live="polite"></div>
-        </div>
-        <p class="tools">Python, Optuna. Sample data.</p>
-      </div></section>
-
-      <section class="project dark" id="chatbot"><div class="wrap">
-        <h2>A website you can talk to.</h2>
-        <p class="about">A chatbot platform that turns a company's website and documents into an assistant visitors can type or speak to, with safety checks and lead capture built in.</p>
-        <div class="show chat" role="img" aria-label="Example: a visitor asks about shipping by voice and gets an answer"><div class="wave"><i style="--h:20%;--d:0.0s"></i><i style="--h:38%;--d:0.7s"></i><i style="--h:62%;--d:0.4s"></i><i style="--h:45%;--d:0.1s"></i><i style="--h:80%;--d:0.8s"></i><i style="--h:100%;--d:0.5s"></i><i style="--h:70%;--d:0.2s"></i><i style="--h:48%;--d:0.9s"></i><i style="--h:84%;--d:0.6s"></i><i style="--h:60%;--d:0.3s"></i><i style="--h:34%;--d:0.0s"></i><i style="--h:52%;--d:0.7s"></i><i style="--h:76%;--d:0.4s"></i><i style="--h:42%;--d:0.1s"></i><i style="--h:24%;--d:0.8s"></i><i style="--h:58%;--d:0.5s"></i><i style="--h:90%;--d:0.2s"></i><i style="--h:66%;--d:0.9s"></i><i style="--h:40%;--d:0.6s"></i><i style="--h:28%;--d:0.3s"></i><i style="--h:18%;--d:0.0s"></i></div><p>Do you ship to Canada?</p><p class="reply">Yes, in 5 to 7 days. Want me to send you the rates?</p></div>
-        <p class="tools">LangGraph, pgvector, OpenAI Realtime API. Sample data.</p>
-      </div></section>
-
-      <section class="project tint" id="leads"><div class="wrap">
-        <h2>Know who is ready to buy.</h2>
-        <p class="about">A lead-scoring platform that ranks contacts, deals and accounts from HubSpot, Salesforce and Marketo, and retrains on a schedule. It raised sales conversions by 20%.</p>
-        <div class="show leads" role="img" aria-label="Example: three leads graded A, B and C"><p><b>A</b><span>Software firm, 400 staff</span><i style="--w:91%"></i></p><p><b>B</b><span>Retail group, 90 staff</span><i style="--w:58%"></i></p><p><b>C</b><span>Student sign-up</span><i style="--w:12%"></i></p></div>
-        <p class="tools">XGBoost, LightGBM, PyCaret. Sample data.</p>
-      </div></section>
-
-      <section class="project" id="google-ads"><div class="wrap">
-        <h2>Ask your ad account anything.</h2>
-        <p class="about">A Google Ads MCP server that lets AI agents answer plain-language questions with live campaign data.</p>
-        <div class="show table" role="img" aria-label="Example: a question about campaigns answered with a small table"><p class="paper">Which campaigns cost the most per lead?</p><div class="sheet"><p><span>Generic, US</span><em>$97</em></p><p><span>Webinar, UK</span><em>$64</em></p><p><span>Brand, US</span><em>$18</em></p></div></div>
-        <p class="tools">MCP, FAISS, Google Ads API. Sample data.</p>
-      </div></section>
-
-      <section class="project dark" id="enrichment"><div class="wrap">
-        <h2>From a company name to a full profile.</h2>
-        <p class="about">A lead enrichment platform that completes company profiles and verifies work emails. Its in-house knowledge hub stores companies and contacts, and its rules remove duplicates and leave uncertain values blank.</p>
-        <div class="show table" role="img" aria-label="Example: a company name becomes a profile, with one uncertain value left blank"><p class="paper">Northwind Tools</p><div class="sheet"><p><span>Industry</span><em>Industrial equipment</em></p><p><span>Employees</span><em>250</em></p><p><span>Work email</span><em>Verified</em></p><p><span>Revenue</span><em class="blank">Left blank, not certain</em></p></div></div>
-        <p class="tools">Python, LLMs, web scraping, MongoDB. Sample data.</p>
-      </div></section>
-
-      <section class="project tint" id="json-ld"><div class="wrap">
-        <h2>One template marks up every similar page.</h2>
-        <p class="about">An agent that writes JSON-LD, the hidden markup that helps search engines understand a page. Its in-house knowledge hub covers 30+ Google structured-data types, with rules for required fields.</p>
-        <div class="show table" role="img" aria-label="Example: AI writes one product page template, which fills similar pages without another AI call"><p class="paper">Product page template, written once by AI</p><div class="sheet"><p><span>/products/drill</span><em>Filled, no AI call</em></p><p><span>/products/saw</span><em>Filled, no AI call</em></p><p><span>/products/sander</span><em>New layout, AI runs again</em></p></div></div>
-        <p class="tools">LLMs, embeddings, Playwright, schema.org. Sample data.</p>
-      </div></section>
-    </div>
-
-    <section id="skills" class="wrap plain">
-      <h2>Skills</h2>
-      <dl class="skills">
-        <div><dt>Predicting and scoring</dt><dd>Python, SQL, scikit-learn, XGBoost, LightGBM, PyCaret, PyTorch, Optuna, SHAP</dd></div>
-        <div><dt>Measuring marketing</dt><dd>Media mix modeling, multi-touch attribution, budget optimization, Prophet forecasting</dd></div>
-        <div><dt>Building AI agents</dt><dd>LangGraph, LangChain, OpenAI API, RAG, MCP, text-to-SQL</dd></div>
-        <div><dt>Checking quality and safety</dt><dd>DeepEval, LangSmith, LLM-as-judge, prompt-injection defense, human approval steps</dd></div>
-        <div><dt>Storing and searching data</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, FAISS, ChromaDB, pgvector</dd></div>
-        <div><dt>Shipping and running</dt><dd>FastAPI, Docker, Kubernetes, AWS, GitLab CI/CD, MLflow, Airflow, Grafana</dd></div>
-      </dl>
-    </section>
-
-    <section id="background" class="wrap plain">
-      <h2>Background</h2>
-      <div class="background">
-        <div><h3>Experience</h3><p><strong>Data Scientist, Growth Natives</strong></p><p>Mohali, May 2022 to present</p></div>
-        <div><h3>Education</h3><p><strong>M.Tech, AI and Data Science Engineering</strong></p><p>Indian Institute of Technology, Patna, 2026</p><p class="gap"><strong>B.Tech, Computer Science and Engineering</strong></p><p>Lovely Professional University, 2022</p></div>
-        <div><h3>Research paper</h3><p><strong>Stock Market Prediction Using Deep Learning, NLP &amp; Statistics</strong></p><p>ISSN 2278-4632, 2021</p></div>
-        <div><h3>Certifications</h3><ul><li>TensorFlow Developer Professional Certificate</li><li>Google Data Analytics Professional Certificate</li><li>Transformers for NLP, Coursera</li><li>Feature Engineering for Machine Learning, Udemy</li></ul></div>
-      </div>
-    </section>
-  </main>
-
-  <footer id="contact" class="contact"><div class="wrap">
-    <h2>Let's talk about your data.</h2>
-    <div class="links"><a class="button" href="mailto:vaibhav.vaibhav.rai009@gmail.com">Email me</a><a href="https://www.linkedin.com/in/amvaibhavkumar/">LinkedIn</a><a href="https://github.com/am-vaibhav">GitHub</a></div>
-  </div></footer>
+<main id="desk"><div id="book"><i class="board l"></i><i class="board r"></i>
+<section class="page cover hard" id="top" data-title="Cover"><div class="in"><svg viewBox="0 0 400 260" aria-hidden="true"><g><circle cx="20" cy="239" r="2.2"/><circle cx="330" cy="41" r="3.6"/><circle cx="190" cy="85" r="4.4"/><circle cx="71" cy="158" r="4.8"/><circle cx="158" cy="108" r="4.5"/><circle cx="233" cy="55" r="2.8"/><circle cx="131" cy="107" r="2.7"/><circle cx="227" cy="65" r="3.3"/><circle cx="339" cy="47" r="4.1"/><circle cx="365" cy="31" r="2.1"/><circle cx="278" cy="26" r="3.0"/><circle cx="80" cy="118" r="4.5"/><circle cx="380" cy="30" r="2.9"/><circle cx="242" cy="54" r="4.8"/><circle cx="147" cy="95" r="4.3"/><circle cx="362" cy="31" r="3.7"/><circle cx="327" cy="31" r="5.4"/><circle cx="173" cy="66" r="2.8"/><circle cx="37" cy="209" r="2.4"/><circle cx="146" cy="93" r="3.6"/><circle cx="58" cy="189" r="3.9"/><circle cx="218" cy="59" r="5.3"/><circle cx="378" cy="28" r="3.3"/><circle cx="330" cy="36" r="3.0"/><circle cx="212" cy="55" r="3.9"/><circle cx="348" cy="54" r="5.3"/><circle cx="269" cy="45" r="3.2"/><circle cx="336" cy="39" r="2.8"/><circle cx="56" cy="150" r="2.9"/><circle cx="293" cy="39" r="3.5"/><circle cx="20" cy="239" r="3.9"/><circle cx="126" cy="99" r="4.2"/><circle cx="376" cy="30" r="2.6"/><circle cx="255" cy="58" r="2.9"/><circle cx="199" cy="64" r="3.0"/><circle cx="197" cy="79" r="4.1"/><circle cx="314" cy="40" r="2.7"/><circle cx="298" cy="57" r="3.9"/><circle cx="159" cy="93" r="5.1"/><circle cx="162" cy="82" r="4.8"/><circle cx="281" cy="58" r="2.8"/><circle cx="132" cy="79" r="3.9"/><circle cx="172" cy="79" r="4.5"/><circle cx="25" cy="203" r="2.1"/><circle cx="302" cy="40" r="2.0"/><circle cx="324" cy="19" r="2.8"/><circle cx="81" cy="151" r="5.4"/><circle cx="290" cy="53" r="3.9"/><circle cx="238" cy="46" r="2.3"/><circle cx="187" cy="46" r="2.2"/><circle cx="228" cy="40" r="3.7"/><circle cx="151" cy="85" r="4.2"/><circle cx="70" cy="161" r="4.2"/><circle cx="323" cy="50" r="5.0"/><circle cx="311" cy="43" r="2.7"/><circle cx="289" cy="48" r="4.4"/><circle cx="325" cy="47" r="3.7"/><circle cx="90" cy="149" r="4.7"/><circle cx="374" cy="25" r="5.0"/><circle cx="154" cy="74" r="4.2"/><circle cx="271" cy="48" r="5.0"/><circle cx="26" cy="211" r="4.3"/><circle cx="357" cy="42" r="2.0"/><circle cx="202" cy="80" r="4.0"/><circle cx="203" cy="73" r="2.7"/><circle cx="307" cy="63" r="5.1"/><circle cx="165" cy="71" r="3.2"/><circle cx="341" cy="44" r="3.4"/><circle cx="124" cy="86" r="2.4"/><circle cx="216" cy="52" r="2.4"/><circle cx="68" cy="188" r="4.8"/><circle cx="266" cy="62" r="3.3"/><circle cx="240" cy="52" r="4.5"/><circle cx="332" cy="29" r="2.4"/><circle cx="169" cy="58" r="4.5"/><circle cx="257" cy="60" r="5.3"/><circle cx="244" cy="51" r="3.7"/><circle cx="271" cy="56" r="4.7"/><circle cx="53" cy="175" r="4.5"/><circle cx="226" cy="54" r="3.6"/><circle cx="361" cy="54" r="3.6"/><circle cx="196" cy="60" r="3.6"/><circle cx="272" cy="31" r="2.2"/><circle cx="136" cy="92" r="2.9"/><circle cx="46" cy="193" r="4.7"/><circle cx="160" cy="80" r="2.0"/><circle cx="354" cy="49" r="3.2"/><circle cx="213" cy="69" r="2.9"/><circle cx="171" cy="61" r="4.2"/><circle cx="154" cy="62" r="4.6"/><circle cx="64" cy="196" r="2.2"/><circle cx="23" cy="229" r="4.3"/><circle cx="277" cy="49" r="2.0"/><circle cx="376" cy="35" r="4.6"/><circle cx="303" cy="37" r="2.9"/><circle cx="346" cy="44" r="3.0"/><circle cx="338" cy="50" r="5.0"/><circle cx="306" cy="28" r="2.7"/><circle cx="308" cy="54" r="4.4"/><circle cx="285" cy="38" r="3.3"/><circle cx="108" cy="113" r="4.7"/><circle cx="353" cy="36" r="2.3"/><circle cx="217" cy="75" r="2.5"/><circle cx="283" cy="46" r="4.1"/><circle cx="300" cy="24" r="2.9"/><circle cx="220" cy="81" r="4.4"/><circle cx="348" cy="42" r="2.6"/><circle cx="255" cy="55" r="4.2"/><circle cx="248" cy="29" r="2.1"/><circle cx="171" cy="95" r="3.3"/><circle cx="142" cy="107" r="5.1"/><circle cx="161" cy="81" r="2.2"/><circle cx="331" cy="28" r="3.3"/><circle cx="49" cy="169" r="2.7"/><circle cx="278" cy="29" r="4.3"/><circle cx="360" cy="23" r="3.2"/><circle cx="252" cy="27" r="3.1"/><circle cx="122" cy="123" r="2.1"/><circle cx="44" cy="172" r="4.6"/><circle cx="347" cy="45" r="2.7"/><circle cx="150" cy="88" r="5.0"/><circle cx="177" cy="83" r="4.6"/><circle cx="364" cy="37" r="2.8"/><circle cx="161" cy="89" r="3.4"/><circle cx="213" cy="73" r="2.6"/><circle cx="302" cy="54" r="3.9"/><circle cx="86" cy="139" r="4.6"/><circle cx="209" cy="73" r="3.5"/><circle cx="137" cy="100" r="2.7"/><circle cx="210" cy="50" r="4.0"/><circle cx="329" cy="34" r="4.4"/><circle cx="333" cy="41" r="4.1"/><circle cx="346" cy="51" r="5.0"/><circle cx="55" cy="178" r="4.7"/><circle cx="299" cy="39" r="4.6"/><circle cx="270" cy="64" r="2.2"/><circle cx="259" cy="37" r="3.2"/><circle cx="233" cy="69" r="4.4"/><circle cx="121" cy="110" r="5.3"/><circle cx="356" cy="50" r="4.2"/><circle cx="349" cy="41" r="2.6"/><circle cx="76" cy="143" r="4.7"/><circle cx="149" cy="83" r="4.8"/><circle cx="344" cy="35" r="2.2"/><circle cx="222" cy="54" r="2.1"/><circle cx="354" cy="37" r="2.2"/><circle cx="235" cy="48" r="3.4"/><circle cx="338" cy="30" r="4.8"/><circle cx="98" cy="138" r="2.6"/><circle cx="377" cy="25" r="5.2"/></g><path d="M20 235C70 105 150 45 380 35"/></svg><h1>Vaibhav Kumar</h1><p>Data and AI scientist</p></div></section>
+<section class="page hard" id="about" data-title="About me"><div class="in"><h2>I build models that show where marketing money works.</h2>
+<p class="big">I'm Vaibhav Kumar, a data and AI scientist with more than four years of building machine learning and AI agents.</p>
+<div class="stats"><p><strong>20%</strong>more sales conversions, from lead scoring</p><p><strong>20%</strong>less marketing spend, from media mix modeling</p><p><strong>10%</strong>better campaign efficiency, from attribution</p></div></div></section>
+<section class="page tint" id="contents" data-title="Contents"><div class="in"><h2>Contents</h2><ol class="toc"><li><a href="#procurement"><span>AI procurement assistant</span><b>3</b></a></li><li><a href="#mix"><span>Media mix model</span><b>5</b></a></li><li><a href="#chatbot"><span>Voice and text chatbot</span><b>7</b></a></li><li><a href="#leads"><span>Lead scoring</span><b>9</b></a></li><li><a href="#google-ads"><span>Google Ads server</span><b>11</b></a></li><li><a href="#enrichment"><span>Lead enrichment</span><b>13</b></a></li><li><a href="#json-ld"><span>JSON-LD agent</span><b>15</b></a></li><li><a href="#skills"><span>Skills</span><b>17</b></a></li><li><a href="#background"><span>Background</span><b>18</b></a></li><li><a href="#contact"><span>Contact</span><b>20</b></a></li></ol>
+<form class="find"><label for="question">Looking for something?</label><div><input id="question" maxlength="120" autocomplete="off" placeholder="Try “voice agents”"><button>Find the page</button></div><p role="status"></p></form></div></section>
+<section class="page talk" id="procurement" data-title="AI procurement assistant"><div class="in"><h2>From messy request to finished quote.</h2><p class="big">An AI procurement assistant for an electrical-supply distributor. It searches 49,000 products, checks price and stock, and learns product rules only after a person approves them.</p><p class="tools">LangGraph, FAISS, Dynamics 365. Sample data.</p></div></section>
+<section class="page stage tint" data-title="AI procurement assistant example"><div class="in"><p class="note pop" style="--n:0">Hi, need 40 of the 20 amp breakers and a roll of 12 gauge wire. Also 10 of those grey boxes. Same as last time if you have it.</p><div class="cards"><p class="pop" style="--n:1"><span>40 × 20 A breaker, 1-pole</span><em>Exact match</em></p><p class="pop" style="--n:2"><span>1 × 12 AWG wire, 500 ft</span><em>Equivalent</em></p><p class="pop" style="--n:3"><span>10 × PVC junction box, grey</span><em>Past order</em></p></div><p class="stamp pop" style="--n:4">Quote ready to send</p></div></section>
+<section class="page talk" id="mix" data-title="Media mix model"><div class="in"><h2>Move the budget to where it still grows.</h2><p class="big">A media mix model that measures what each channel really adds, then finds the best split within set limits. It raised conversions by 15% and cut spend by 20%.</p><p class="tools">Python, Optuna. Sample data.</p></div></section>
+<section class="page stage " data-title="Media mix model example"><div class="in"><div class="towers"><p style="--c:#8fb4ff;--v:48;--n:0" data-now="48" data-best="30"><b>48%</b><i></i><span>Search</span></p><p style="--c:#ff9d7a;--v:22;--n:1" data-now="22" data-best="34"><b>22%</b><i></i><span>Social</span></p><p style="--c:#c9b6ff;--v:18;--n:2" data-now="18" data-best="14"><b>18%</b><i></i><span>Display</span></p><p style="--c:#ffd98a;--v:12;--n:3" data-now="12" data-best="22"><b>12%</b><i></i><span>Video</span></p></div><div class="toggle" role="group" aria-label="Budget to show"><button type="button" data-mix="now" aria-pressed="true">Budget now</button><button type="button" data-mix="best" aria-pressed="false">Recommended</button></div></div></section>
+<section class="page talk" id="chatbot" data-title="Voice and text chatbot"><div class="in"><h2>A website you can talk to.</h2><p class="big">A chatbot platform that turns a company's website and documents into an assistant visitors can type or speak to, with safety checks and lead capture built in.</p><p class="tools">LangGraph, pgvector, OpenAI Realtime API. Sample data.</p></div></section>
+<section class="page stage night" data-title="Voice and text chatbot example"><div class="in"><div class="wave pop" style="--n:0"><i style="--h:20%;--d:0.0s"></i><i style="--h:38%;--d:0.7s"></i><i style="--h:62%;--d:0.4s"></i><i style="--h:45%;--d:0.1s"></i><i style="--h:80%;--d:0.8s"></i><i style="--h:100%;--d:0.5s"></i><i style="--h:70%;--d:0.2s"></i><i style="--h:48%;--d:0.9s"></i><i style="--h:84%;--d:0.6s"></i><i style="--h:60%;--d:0.3s"></i><i style="--h:34%;--d:0.0s"></i><i style="--h:52%;--d:0.7s"></i><i style="--h:76%;--d:0.4s"></i><i style="--h:42%;--d:0.1s"></i><i style="--h:24%;--d:0.8s"></i><i style="--h:58%;--d:0.5s"></i><i style="--h:90%;--d:0.2s"></i><i style="--h:40%;--d:0.9s"></i><i style="--h:22%;--d:0.6s"></i></div><p class="say pop" style="--n:2">Do you ship to Canada?</p><p class="say reply pop" style="--n:4">Yes, in 5 to 7 days. Want me to send you the rates?</p></div></section>
+<section class="page talk" id="leads" data-title="Lead scoring"><div class="in"><h2>Know who is ready to buy.</h2><p class="big">A lead-scoring platform that ranks contacts, deals and accounts from HubSpot, Salesforce and Marketo, and retrains on a schedule. It raised sales conversions by 20%.</p><p class="tools">XGBoost, LightGBM, PyCaret. Sample data.</p></div></section>
+<section class="page stage tint" data-title="Lead scoring example"><div class="in"><div class="grades"><p class="pop" style="--n:0;--w:91%"><b>A</b><span>Software firm, 400 staff</span><i></i></p><p class="pop" style="--n:1;--w:58%"><b>B</b><span>Retail group, 90 staff</span><i></i></p><p class="pop" style="--n:2;--w:12%"><b>C</b><span>Student sign-up</span><i></i></p></div></div></section>
+<section class="page talk" id="google-ads" data-title="Google Ads server"><div class="in"><h2>Ask your ad account anything.</h2><p class="big">A Google Ads MCP server that lets AI agents answer plain-language questions with live campaign data.</p><p class="tools">MCP, FAISS, Google Ads API. Sample data.</p></div></section>
+<section class="page stage " data-title="Google Ads server example"><div class="in"><p class="note pop" style="--n:0">Which campaigns cost the most per lead?</p><div class="cards"><p class="pop" style="--n:1"><span>Generic, US</span><em>$97</em></p><p class="pop" style="--n:2"><span>Webinar, UK</span><em>$64</em></p><p class="pop" style="--n:3"><span>Brand, US</span><em>$18</em></p></div></div></section>
+<section class="page talk" id="enrichment" data-title="Lead enrichment"><div class="in"><h2>From a company name to a full profile.</h2><p class="big">A lead enrichment platform that completes company profiles and verifies work emails. Its in-house knowledge hub stores companies and contacts, and its rules remove duplicates and leave uncertain values blank.</p><p class="tools">Python, LLMs, web scraping, MongoDB. Sample data.</p></div></section>
+<section class="page stage night" data-title="Lead enrichment example"><div class="in"><p class="note pop" style="--n:0">Northwind Tools</p><div class="cards"><p class="pop" style="--n:1"><span>Industry</span><em>Industrial equipment</em></p><p class="pop" style="--n:2"><span>Employees</span><em>250</em></p><p class="pop" style="--n:3"><span>Work email</span><em>Verified</em></p><p class="pop" style="--n:4"><span>Revenue</span><em>Left blank, not certain</em></p></div></div></section>
+<section class="page talk" id="json-ld" data-title="JSON-LD agent"><div class="in"><h2>One template marks up every similar page.</h2><p class="big">An agent that writes JSON-LD, the hidden markup that helps search engines understand a page. Its in-house knowledge hub covers 30+ Google structured-data types, with rules for required fields.</p><p class="tools">LLMs, embeddings, Playwright, schema.org. Sample data.</p></div></section>
+<section class="page stage tint" data-title="JSON-LD agent example"><div class="in"><p class="note pop" style="--n:0">Product page template, written once by AI</p><div class="cards"><p class="pop" style="--n:1"><span>/products/drill</span><em>Filled, no AI call</em></p><p class="pop" style="--n:2"><span>/products/saw</span><em>Filled, no AI call</em></p><p class="pop" style="--n:3"><span>/products/sander</span><em>New layout, AI runs again</em></p></div></div></section>
+<section class="page " id="skills" data-title="Skills"><div class="in"><h2>Skills</h2><dl class="skills"><div><dt>Predicting and scoring</dt><dd>Python, SQL, scikit-learn, XGBoost, LightGBM, PyCaret, PyTorch, Optuna, SHAP</dd></div><div><dt>Measuring marketing</dt><dd>Media mix modeling, multi-touch attribution, budget optimization, Prophet forecasting</dd></div><div><dt>Building AI agents</dt><dd>LangGraph, LangChain, OpenAI API, RAG, MCP, text-to-SQL</dd></div><div><dt>Checking quality and safety</dt><dd>DeepEval, LangSmith, LLM-as-judge, prompt-injection defense, human approval steps</dd></div><div><dt>Storing and searching data</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, FAISS, ChromaDB, pgvector</dd></div><div><dt>Shipping and running</dt><dd>FastAPI, Docker, Kubernetes, AWS, GitLab CI/CD, MLflow, Airflow, Grafana</dd></div></dl></div></section>
+<section class="page plainpg" id="background" data-title="Background"><div class="in"><h2>Background</h2><h3>Experience</h3><p><strong>Data Scientist, Growth Natives</strong></p><p>Mohali, May 2022 to present</p><h3>Education</h3><p><strong>M.Tech, AI and Data Science Engineering</strong></p><p>Indian Institute of Technology, Patna, 2026</p><p class="gap"><strong>B.Tech, Computer Science and Engineering</strong></p><p>Lovely Professional University, 2022</p></div></section>
+<section class="page plainpg low" data-title="Research paper and certifications"><div class="in"><h3>Research paper</h3><p><strong>Stock Market Prediction Using Deep Learning, NLP &amp; Statistics</strong></p><p>ISSN 2278-4632, 2021</p><h3>Certifications</h3><ul><li>TensorFlow Developer Professional Certificate</li><li>Google Data Analytics Professional Certificate</li><li>Transformers for NLP, Coursera</li><li>Feature Engineering for Machine Learning, Udemy</li></ul></div></section>
+<section class="page hard end" id="contact" data-title="Contact"><div class="in"><h2>Let's talk about your data.</h2><div class="links"><a class="button" href="mailto:vaibhav.vaibhav.rai009@gmail.com">Email me</a><a href="https://www.linkedin.com/in/amvaibhavkumar/">LinkedIn</a><a href="https://github.com/am-vaibhav">GitHub</a></div></div></section>
+<section class="page cover hard back" data-title="Back cover"><div class="in"><p>Thank you for reading.</p><a href="#top">Close and start again</a></div></section>
+</div></main>
+<nav id="bar" aria-label="Book"><button type="button" id="prev">Previous</button><p id="where" role="status"></p><button type="button" id="next">Next page</button><button type="button" id="mode">Read as one page</button></nav>
 </body>
 </html>
