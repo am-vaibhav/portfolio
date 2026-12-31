@@ -12,8 +12,15 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap">
   <link rel="stylesheet" href="style.css">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-  <script>document.documentElement.classList.add('js')</script>
-  <script type="module" src="script.js"></script>
+  <script>
+    // No 3D on this computer, or the 3D library didn't load: show the scrolling page instead
+    var page = document.documentElement;
+    function classic() { if (!page.classList.contains('tour')) location.replace('classic/' + location.hash); }
+    page.classList.add('js');
+    var probe = document.createElement('canvas').getContext('webgl2');
+    if (probe) { probe.getExtension('WEBGL_lose_context')?.loseContext(); addEventListener('error', classic); } else classic();
+  </script>
+  <script type="module" src="script.js" onerror="classic()"></script>
 </head>
 <body>
 <main id="tour" aria-label="Tour of Vaibhav Kumar's projects">

@@ -600,7 +600,7 @@ canvas.addEventListener('pointerup', (e) => {
 canvas.addEventListener('pointercancel', () => { dragging = null; });
 addEventListener('hashchange', () => { const i = stops.findIndex((s) => s.id === location.hash.slice(1)); if (i >= 0 && i !== at) travel(i); });
 addEventListener('resize', size);
-canvas.addEventListener('webglcontextlost', () => { root.classList.remove('tour'); get('read').hidden = true; });
+canvas.addEventListener('webglcontextlost', () => { root.classList.remove('tour'); classic(); });
 
 const asked = stops.findIndex((s) => s.id === location.hash.slice(1));
 root.classList.add('tour');
