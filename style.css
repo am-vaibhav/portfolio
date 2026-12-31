@@ -64,7 +64,7 @@ h1, h2, .about { text-wrap: balance; }
 .tools { margin-top: 32px; color: var(--mute); font-size: .95rem; }
 .show { width: 100%; margin-top: 3.5rem; text-align: left; line-height: 1.45; }
 
-.paper { padding: 22px 26px; border-radius: 6px 24px 24px 24px; background: #fff; }
+.paper { padding: 22px 26px; border-radius: 6px 24px 24px 24px; background: #fff; color: var(--ink); }
 .quote { max-width: 64rem; font-size: 1.12rem; }
 .quote .paper { width: 66%; }
 .sheet { border-radius: 20px; background: var(--ink); color: var(--pale); }
@@ -100,6 +100,10 @@ h1, h2, .about { text-wrap: balance; }
 .table { max-width: 48rem; padding: 2rem; border-radius: 24px; background: var(--tint); font-size: 1.12rem; }
 .table .sheet { margin-top: 12px; padding: 8px 24px; }
 .table .sheet p:last-child { border: 0; }
+.table .sheet em { text-align: right; }
+.table .blank { color: #aab2e2; }
+.tint .table { background: #fff; }
+.tint .table .paper { background: var(--tint); }
 
 /* Play each example once, when it scrolls into view */
 .js .quote .sheet > * { opacity: 0; transform: translateY(12px); }

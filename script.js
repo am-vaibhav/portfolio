@@ -141,6 +141,10 @@ const topics = {
     text: 'I have built agents that turn customer requests into quotes, talk to website visitors and answer questions about live Google Ads data. Most of them run on LangGraph.' },
   ads: { shape: 'agents', words: /\bads?\b|google/, link: ['#google-ads', 'See the Google Ads server'],
     text: 'I have built a server that lets AI agents query live Google Ads data in plain language, so people can ask about their campaigns without writing queries.' },
+  enrichment: { shape: 'leads', words: /enrich|company data|company profile|scrap|knowledge hub/, link: ['#enrichment', 'See the lead enrichment platform'],
+    text: 'I built a platform that turns a company name or website into a full profile and finds verified work emails. It has its own knowledge hub, and rules that remove duplicates and leave uncertain values blank.' },
+  markup: { shape: 'agents', words: /\bseo\b|json|schema|markup|structured data/, link: ['#json-ld', 'See the JSON-LD agent'],
+    text: 'I built an agent that adds structured markup to websites for search engines. The AI writes one template per page type and fills similar pages without another AI call, which keeps the cost down.' },
   skills: { shape: 'agents', words: /skill|tool|stack|python|sql|tech|docker|aws|cloud|language|database/, link: ['#skills', 'See all my skills'],
     text: 'I work mainly in Python and SQL. I use XGBoost and LightGBM for prediction, LangGraph for agents, and FastAPI, Docker and AWS to put them into production.' },
   contact: { shape: 'experience', words: /contact|email|hire|reach|talk to you|linkedin|available/, link: ['#contact', 'Go to contact details'],
@@ -148,7 +152,7 @@ const topics = {
   experience: { shape: 'experience', words: /experience|year|work|job|company|career|educat|degree|stud|college|who|about|background|certif/, link: ['#background', 'See my background'],
     text: 'I have been a data scientist at Growth Natives since May 2022. I studied computer science at Lovely Professional University, then AI and data science at IIT Patna.' },
 };
-const order = ['contact', 'marketing', 'ads', 'agents', 'leads', 'skills', 'experience'];
+const order = ['contact', 'enrichment', 'markup', 'marketing', 'ads', 'agents', 'leads', 'skills', 'experience'];
 
 function reply(text, link) {
   const box = get('answer');
